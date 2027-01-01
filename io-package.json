@@ -4,56 +4,17 @@
         "version": "0.3.0",
         "news": {
             "0.3.0": {
-                "en": "New: tiles for zones and rain barrel in ioBroker.devices",
-                "de": "Neu: Kacheln für Zonen und Regenfass in ioBroker.devices",
-                "ru": "Новое: плитки зон и бочки в ioBroker.devices",
-                "pt": "Novo: blocos para zonas e barril no ioBroker.devices",
-                "nl": "Nieuw: tegels voor zones en regenton in ioBroker.devices",
-                "fr": "Nouveau : tuiles pour les zones et la cuve dans ioBroker.devices",
-                "it": "Nuovo: riquadri per zone e botte in ioBroker.devices",
-                "es": "Nuevo: mosaicos para zonas y barril en ioBroker.devices",
-                "pl": "Nowe: kafelki stref i beczki w ioBroker.devices",
-                "uk": "Нове: плитки зон і бочки в ioBroker.devices",
-                "zh-cn": "新增：ioBroker.devices 中的区域和雨水桶卡片"
-            },
-            "0.2.2": {
-                "en": "Fixed: zones in the Devices tab; new guide",
-                "de": "Behoben: Zonen im Geräte-Tab; neue Anleitung",
-                "ru": "Исправлено: зоны на вкладке «Устройства»; новое руководство",
-                "pt": "Corrigido: zonas no separador Dispositivos; novo guia",
-                "nl": "Opgelost: zones op het tabblad Apparaten; nieuwe handleiding",
-                "fr": "Corrigé : zones dans l’onglet Appareils ; nouveau guide",
-                "it": "Corretto: zone nella scheda Dispositivi; nuova guida",
-                "es": "Corregido: zonas en la pestaña Dispositivos; guía nueva",
-                "pl": "Poprawiono: strefy na karcie Urządzenia; nowy poradnik",
-                "uk": "Виправлено: зони на вкладці «Пристрої»; новий посібник",
-                "zh-cn": "修复：“设备”标签页中的区域；新的使用指南"
-            },
-            "0.2.1": {
-                "en": "Fixed: list of versions, order in the tutorial",
-                "de": "Behoben: Versionsliste, Reihenfolge in der Anleitung",
-                "ru": "Исправлено: список версий, порядок в руководстве",
-                "pt": "Corrigido: lista de versões, ordem no tutorial",
-                "nl": "Opgelost: versielijst, volgorde in de handleiding",
-                "fr": "Corrigé : liste des versions, ordre dans le tutoriel",
-                "it": "Corretto: elenco delle versioni, ordine nella guida",
-                "es": "Corregido: lista de versiones, orden en el tutorial",
-                "pl": "Poprawiono: lista wersji, kolejność w poradniku",
-                "uk": "Виправлено: список версій, порядок у посібнику",
-                "zh-cn": "修复：版本列表、教程中的顺序"
-            },
-            "0.2.0": {
-                "en": "New: weather from the internet (Open-Meteo)\nNew: learns how much water the rain brings\nNew: divides the water if it runs short\nNew: frost protection, demand over the season",
-                "de": "Neu: Wetter aus dem Internet (Open-Meteo)\nNeu: lernt, wie viel Wasser der Regen bringt\nNeu: teilt das Wasser ein, wenn es knapp wird\nNeu: Frostschutz, Bedarf nach Jahreszeit",
-                "ru": "Новое: погода из интернета (Open-Meteo)\nНовое: запоминает, сколько воды приносит дождь\nНовое: распределяет воду при нехватке\nНовое: защита от мороза, потребность по сезону",
-                "pt": "Novo: meteorologia da internet (Open-Meteo)\nNovo: aprende quanta água a chuva traz\nNovo: reparte a água quando escasseia\nNovo: proteção contra geada, necessidade por estação",
-                "nl": "Nieuw: weer van internet (Open-Meteo)\nNieuw: leert hoeveel water de regen brengt\nNieuw: verdeelt het water als het schaars wordt\nNieuw: vorstbeveiliging, behoefte per seizoen",
-                "fr": "Nouveau : météo par internet (Open-Meteo)\nNouveau : apprend combien d'eau la pluie apporte\nNouveau : répartit l'eau si elle manque\nNouveau : protection contre le gel, besoin selon la saison",
-                "it": "Nuovo: meteo da internet (Open-Meteo)\nNuovo: impara quanta acqua porta la pioggia\nNuovo: ripartisce l'acqua quando scarseggia\nNuovo: protezione antigelo, fabbisogno stagionale",
-                "es": "Nuevo: tiempo de internet (Open-Meteo)\nNuevo: aprende cuánta agua trae la lluvia\nNuevo: reparte el agua si escasea\nNuevo: protección contra heladas, necesidad según la temporada",
-                "pl": "Nowe: pogoda z internetu (Open-Meteo)\nNowe: uczy się, ile wody przynosi deszcz\nNowe: dzieli wodę, gdy jej brakuje\nNowe: ochrona przed mrozem, zapotrzebowanie sezonowe",
-                "uk": "Нове: погода з інтернету (Open-Meteo)\nНове: запам'ятовує, скільки води приносить дощ\nНове: розподіляє воду при нестачі\nНове: захист від морозу, потреба за сезоном",
-                "zh-cn": "新增：来自互联网的天气 (Open-Meteo)\n新增：学习降雨带来的水量\n新增：水不足时分配用水\n新增：防霜冻，按季节的需水量"
+                "en": "First release",
+                "de": "Erste Version",
+                "ru": "Первая версия",
+                "pt": "Primeira versão",
+                "nl": "Eerste versie",
+                "fr": "Première version",
+                "it": "Prima versione",
+                "es": "Primera versión",
+                "pl": "Pierwsza wersja",
+                "uk": "Перша версія",
+                "zh-cn": "首个版本"
             }
         },
         "titleLang": {

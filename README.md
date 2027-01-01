@@ -157,44 +157,11 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 
 ### 0.3.0 (2027-01-01)
 
-- (backfisch88) New: tiles for zones and rain barrel in ioBroker.devices
-
-### 0.2.2 (2027-01-01)
-
-- (backfisch88) Fixed: zones show up correctly in the Devices tab
-- (backfisch88) Changed: README and guide rewritten
-
-### 0.2.1 (2027-01-01)
-
-- (backfisch88) Fixed: version list, order in the tutorial
-
-### 0.2.0 (2027-01-01)
-
-- (backfisch88) New: weather from the internet (Open-Meteo)
-- (backfisch88) New: learns how much water the rain brings
-- (backfisch88) New: divides the water if it runs short
-- (backfisch88) New: frost protection, demand over the season
-
-### 0.1.4 (2027-01-01)
-
-- (backfisch88) New: barrel filled by rain, state "it is raining"
-
-### 0.1.3 (2027-01-01)
-
-- (backfisch88) New: combined mode, basic duration and evaporation
-- (backfisch88) New: translucent roofs
-
-### 0.1.2 (2027-01-01)
-
-- (backfisch88) New: direction and shade of a zone
-- (backfisch88) New: winter break by date
-
-### 0.1.1 (2027-01-01)
-
-- (backfisch88) New: one-time start times, statistics and run history, flow correction, pause button, preview
-- (backfisch88) New: start times can be changed by state
-
-Older changes can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+- (backfisch88) New: first release
+- (backfisch88) New: zones and pumps with start times, combined mode, direction, shade and translucent roofs
+- (backfisch88) New: rain barrel with level sensor or calculation, filled by rain, water division
+- (backfisch88) New: weather from sensors or Open-Meteo, frost protection, winter break
+- (backfisch88) New: statistics, notifications, widget and tiles for ioBroker.devices
 
 ## License
 

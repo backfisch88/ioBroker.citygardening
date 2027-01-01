@@ -221,6 +221,16 @@ Damit eine Gießzone dort erscheint, weist du ihr einen Raum oder eine Funktion 
 
 Die Zone wird als schaltbares Gerät erkannt. Einschalten gießt mit der Dauer aus `zones.<Name>.manualDuration`, ausschalten stoppt das Gießen.
 
+### Eigene Kacheln in ioBroker.devices
+
+Für die Zonen und das Regenfass bringt Citygardening eigene Kacheln mit:
+
+1. Öffne die Oberfläche von ioBroker.devices und wechsle mit dem Schraubenschlüssel in den Bearbeitungsmodus.
+2. Tippe auf das Plus und wähle unter „Citygardening“ die Kachel für eine Zone oder das Regenfass.
+3. Wähle in den Einstellungen der Kachel die Zone aus.
+
+Eine Zonen-Kachel zeigt, was die Zone gerade tut und wann sie wieder dran ist. In der Größe 2×1 hat sie einen Knopf für den Testlauf von 60 Sekunden, während des Gießens wird daraus „Stopp“. Die Fass-Kachel zeigt den Füllstand, wie lange das Wasser reicht und Warnungen. Ein Tipp auf eine Kachel öffnet alle Details.
+
 ---
 
 ## Fass am Regenrohr

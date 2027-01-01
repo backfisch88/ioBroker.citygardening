@@ -50,6 +50,7 @@ Entstanden ist der Adapter für meinen eigenen Balkon mit einem Regenfass, zwei 
 - Karten für Fass, Pumpen und Zonen mit Knöpfen zum Gießen und Stoppen
 - Widget für vis und vis-2
 - Gießzonen lassen sich im Geräte-Tab von ioBroker als schaltbares Gerät verwenden
+- Kacheln für Zonen und Regenfass in ioBroker.devices, mit Testknopf
 
 ---
 

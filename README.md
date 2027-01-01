@@ -50,6 +50,7 @@ I built the adapter for my own balcony with a rain barrel, two small pumps on sm
 - Cards for barrel, pumps and zones with buttons to water and stop
 - Widget for vis and vis-2
 - Watering zones can be used as a switchable device in the Devices tab of ioBroker
+- Tiles for zones and the rain barrel in ioBroker.devices, with a test button
 
 ---
 
@@ -153,6 +154,10 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.3.0 (2027-01-01)
+
+- (backfisch88) New: tiles for zones and rain barrel in ioBroker.devices
 
 ### 0.2.2 (2027-01-01)
 

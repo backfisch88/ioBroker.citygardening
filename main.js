@@ -102,6 +102,8 @@ class Citygardening extends utils.Adapter {
         this.rainYield = new RainYield();
         this.ready = false;
         this.sensorFault = false;
+        /** @type {Record<string, boolean>} pump id -> a fault was reported */
+        this.pumpFaults = {};
         /** @type {{ points: { cm: number; l: number }[]; busy: boolean } | null} */
         this.calibration = null;
         /** @type {{ values: number[] } | null} */
@@ -913,6 +915,7 @@ class Citygardening extends utils.Adapter {
      */
     reportDecision(zone, key, values) {
         const text = this.t(key, values);
+        (this.data.zones[zone.id] ||= {}).lastResult = `${formatDateTime(new Date())} ${text}`;
         this.log.info(`Zone "${zone.name}": ${createTranslator('en')(key, values)}`);
         void this.setState(`zones.${zone.id}.lastResult`, {
             val: `${formatDateTime(new Date())} ${text}`,
@@ -1356,6 +1359,7 @@ class Citygardening extends utils.Adapter {
                 }
                 break;
             case 'stuck':
+                this.pumpFaults[data.pump.id] = true;
                 void this.setState(`pumps.${data.pump.id}.fault`, { val: true, ack: true });
                 this.notify('warn', 'stuck', { pump: data.pump.name });
                 break;
@@ -1396,6 +1400,7 @@ class Citygardening extends utils.Adapter {
             this.notify('warn', 'stoppedEmpty', { zone: label });
         }
         if (fault !== 'empty') {
+            this.pumpFaults[job.pump.id] = fault === 'noLoad';
             void this.setState(`pumps.${job.pump.id}.fault`, { val: fault === 'noLoad', ack: true });
         }
     }
@@ -1517,12 +1522,20 @@ class Citygardening extends utils.Adapter {
         const liters = this.currentLiters();
         const now = Date.now();
         const today = dayKey(new Date());
+        const temperature = this.weatherOf('temperature');
         this.publish(
             'status.summary',
             JSON.stringify({
                 status: this.statusText(),
                 automatic: this.controls.automatic,
                 paused: this.isPausedAt(new Date()),
+                winterBreak: !!this.data.winterBreak,
+                low: barrel.percent !== null && barrel.percent <= cfg.lowPercent,
+                overflow: barrel.hasSensor && !!barrel.overflow,
+                sensorOk: !barrel.hasSensor || (barrel.lastReading > 0 && !barrel.filter.isFaulty(now)),
+                raining: cfg.rainFed && this.isRaining(),
+                frost: !!cfg.frost && temperature !== null && temperature <= cfg.frostTemperature,
+                refilling: !!cfg.refill.valveState && !!irrigator.refillActive,
                 liters: liters === null ? null : round(liters, 1),
                 percent: liters === null || !barrel.model.capacity ? null : round(barrel.model.percent(liters), 0),
                 daysLeft: days,
@@ -1540,6 +1553,10 @@ class Citygardening extends utils.Adapter {
                         waiting: !job && irrigator.isBusy(zone.id),
                         remaining: job ? Math.max(0, Math.round((job.endsAt - now) / 1000)) : 0,
                         today: round(this.litersOf(today, zone.id), 1),
+                        automatic: !!this.zoneEnabled[zone.id],
+                        fault: !!this.pumpFaults[zone.pumpId],
+                        lastRun: this.data.zones[zone.id]?.lastRun || '',
+                        lastResult: this.data.zones[zone.id]?.lastResult || '',
                         moisture: moisture === null ? null : round(moisture, 0),
                         next: next ? formatDateTime(next.start) : '',
                     };
@@ -2382,7 +2399,17 @@ class Citygardening extends utils.Adapter {
                 .map(name => String(name || '').trim())
                 .filter(Boolean)
                 .map(name => ({ label: name, value: name }));
-        if (message.command === 'getPumps') {
+        if (message.command === 'getDeviceOptions') {
+            // the list of zones in the settings of the tile in the devices app
+            answer(
+                (this.cfg?.zones || []).map(zone => ({
+                    value: `${this.namespace}.zones.${zone.id}`,
+                    label: zone.name,
+                    // the name of a zone is no key of the translations
+                    noTranslation: true,
+                })),
+            );
+        } else if (message.command === 'getPumps') {
             answer(options(data.names));
         } else if (message.command === 'getZones') {
             answer([{ label: '*', value: '*' }, ...options(data.names)]);

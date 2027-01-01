@@ -221,6 +221,16 @@ For a watering zone to appear there, assign a room or a function to it:
 
 The zone is detected as a switchable device. Switching it on waters with the duration from `zones.<name>.manualDuration`, switching it off stops the watering.
 
+### Own tiles in ioBroker.devices
+
+Citygardening brings its own tiles for the zones and the rain barrel:
+
+1. Open the interface of ioBroker.devices and switch to edit mode with the wrench.
+2. Tap the plus and choose the tile for a zone or the rain barrel under "Citygardening".
+3. Choose the zone in the settings of the tile.
+
+A zone tile shows what the zone is doing and when it is next. In size 2×1 it has a button for the test run of 60 seconds, which turns into "Stop" while watering. The barrel tile shows the fill level, how long the water lasts and warnings. Tapping a tile opens all details.
+
 ---
 
 ## Barrel on a downpipe

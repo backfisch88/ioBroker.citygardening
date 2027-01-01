@@ -19,7 +19,10 @@ export default [
             'admin/blockly.js',
             '**/adapter-config.d.ts',
             'lib/types.d.ts',
-            'widgets/**/*.js'
+            'widgets/**/*.js',
+            'src-devices/**',
+            'admin/dm-widgets/**',
+            'tasks.js',
         ],
     },
     {

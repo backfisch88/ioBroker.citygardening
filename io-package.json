@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "citygardening",
-        "version": "0.2.2",
+        "version": "0.3.0",
         "news": {
+            "0.3.0": {
+                "en": "New: tiles for zones and rain barrel in ioBroker.devices",
+                "de": "Neu: Kacheln für Zonen und Regenfass in ioBroker.devices",
+                "ru": "Новое: плитки зон и бочки в ioBroker.devices",
+                "pt": "Novo: blocos para zonas e barril no ioBroker.devices",
+                "nl": "Nieuw: tegels voor zones en regenton in ioBroker.devices",
+                "fr": "Nouveau : tuiles pour les zones et la cuve dans ioBroker.devices",
+                "it": "Nuovo: riquadri per zone e botte in ioBroker.devices",
+                "es": "Nuevo: mosaicos para zonas y barril en ioBroker.devices",
+                "pl": "Nowe: kafelki stref i beczki w ioBroker.devices",
+                "uk": "Нове: плитки зон і бочки в ioBroker.devices",
+                "zh-cn": "新增：ioBroker.devices 中的区域和雨水桶卡片"
+            },
             "0.2.2": {
                 "en": "Fixed: zones in the Devices tab; new guide",
                 "de": "Behoben: Zonen im Geräte-Tab; neue Anleitung",
@@ -109,12 +122,65 @@
             }
         ],
         "restartAdapters": [
+            "devices",
             "vis",
             "vis-2"
         ],
         "supportedMessages": {
             "custom": true,
             "deviceManager": true
+        },
+        "deviceWidgets": {
+            "components": [
+                {
+                    "name": "CitygardeningZone",
+                    "label": "Citygardening Zone",
+                    "description": {
+                        "en": "A watering zone: status, time left, next and last watering, test button",
+                        "de": "Eine Gießzone: Status, Restzeit, nächste und letzte Bewässerung, Testknopf",
+                        "ru": "Зона полива: состояние, оставшееся время, следующий и последний полив, кнопка проверки",
+                        "pt": "Uma zona de rega: estado, tempo restante, próxima e última rega, botão de teste",
+                        "nl": "Een waterzone: status, resterende tijd, volgende en laatste beurt, testknop",
+                        "fr": "Une zone d'arrosage : état, temps restant, prochain et dernier arrosage, bouton d'essai",
+                        "it": "Una zona di irrigazione: stato, tempo rimanente, prossima e ultima irrigazione, pulsante di prova",
+                        "es": "Una zona de riego: estado, tiempo restante, próximo y último riego, botón de prueba",
+                        "pl": "Strefa podlewania: stan, pozostały czas, następne i ostatnie podlewanie, przycisk testu",
+                        "uk": "Зона поливу: стан, залишок часу, наступний і останній полив, кнопка перевірки",
+                        "zh-cn": "浇水区域：状态、剩余时间、下次和上次浇水、测试按钮"
+                    },
+                    "icon": "citygardening.png"
+                },
+                {
+                    "name": "CitygardeningBarrel",
+                    "label": {
+                        "en": "Citygardening rain barrel",
+                        "de": "Citygardening Regenfass",
+                        "ru": "Citygardening: бочка",
+                        "pt": "Citygardening barril",
+                        "nl": "Citygardening regenton",
+                        "fr": "Citygardening cuve",
+                        "it": "Citygardening botte",
+                        "es": "Citygardening barril",
+                        "pl": "Citygardening beczka",
+                        "uk": "Citygardening бочка",
+                        "zh-cn": "Citygardening 雨水桶"
+                    },
+                    "description": {
+                        "en": "The rain barrel: fill level, how long the water lasts, warnings",
+                        "de": "Das Regenfass: Füllstand, wie lange das Wasser reicht, Warnungen",
+                        "ru": "Бочка: уровень, на сколько хватит воды, предупреждения",
+                        "pt": "O barril: nível, quanto dura a água, avisos",
+                        "nl": "De regenton: vulstand, hoe lang het water reikt, waarschuwingen",
+                        "fr": "La cuve : niveau, autonomie, alertes",
+                        "it": "La botte: livello, quanto dura l’acqua, avvisi",
+                        "es": "El barril: nivel, cuánto dura el agua, avisos",
+                        "pl": "Beczka: poziom, na ile starczy wody, ostrzeżenia",
+                        "uk": "Бочка: рівень, на скільки вистачить води, попередження",
+                        "zh-cn": "雨水桶：水位、可用天数、警告"
+                    },
+                    "icon": "citygardening.png"
+                }
+            ]
         }
     },
     "native": {

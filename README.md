@@ -87,6 +87,10 @@ For the valve type of the HomeKit adapters use `zones.<name>.active`, `running`,
     ### **WORK IN PROGRESS**
 -->
 
+### 0.2.1 (2027-01-01)
+
+- (backfisch88) Fixed: version list, order in the tutorial
+
 ### 0.2.0 (2027-01-01)
 
 - (backfisch88) New: weather from the internet (Open-Meteo)

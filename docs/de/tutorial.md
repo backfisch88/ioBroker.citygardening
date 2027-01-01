@@ -122,9 +122,9 @@ Mit Füllstandssensor misst der Adapter den Durchfluss nach jedem Lauf ab 20 Sek
 
 ## Bedienen
 
-![Karten im Geräte-Manager](../images/devicesDe.png)
-
 Oben stoppst du alles oder legst eine Pause ein. Auf jeder Zone kannst du gießen, stoppen und die Automatik dieser Zone ausschalten. Hinter dem blauen Symbol gießt du mit einer eigenen Dauer.
+
+![Karten im Geräte-Manager](../images/devicesDe.png)
 
 Für vis und vis-2 gibt es das Widget „Citygardening“.
 

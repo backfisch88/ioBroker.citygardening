@@ -122,9 +122,9 @@ With a level sensor the adapter measures the flow after every run of at least 20
 
 ## Everyday use
 
-![Cards in the device manager](../images/devicesEn.png)
-
 At the top you can stop everything or pause the automatic. On each zone you can water, stop and switch off its automatic. Behind the blue symbol you water with your own duration.
+
+![Cards in the device manager](../images/devicesEn.png)
 
 For vis and vis-2 there is the widget "Citygardening".
 

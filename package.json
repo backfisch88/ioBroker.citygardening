@@ -1,6 +1,6 @@
 {
     "name": "iobroker.citygardening",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "Waters balcony and garden plants from a rain barrel with one or more pumps",
     "author": {
         "name": "Henrik Schönhofen",

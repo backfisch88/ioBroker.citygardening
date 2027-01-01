@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "citygardening",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "news": {
+            "0.2.2": {
+                "en": "Fixed: zones in the Devices tab; new guide",
+                "de": "Behoben: Zonen im Geräte-Tab; neue Anleitung",
+                "ru": "Исправлено: зоны на вкладке «Устройства»; новое руководство",
+                "pt": "Corrigido: zonas no separador Dispositivos; novo guia",
+                "nl": "Opgelost: zones op het tabblad Apparaten; nieuwe handleiding",
+                "fr": "Corrigé : zones dans l’onglet Appareils ; nouveau guide",
+                "it": "Corretto: zone nella scheda Dispositivi; nuova guida",
+                "es": "Corregido: zonas en la pestaña Dispositivos; guía nueva",
+                "pl": "Poprawiono: strefy na karcie Urządzenia; nowy poradnik",
+                "uk": "Виправлено: зони на вкладці «Пристрої»; новий посібник",
+                "zh-cn": "修复：“设备”标签页中的区域；新的使用指南"
+            },
             "0.2.1": {
                 "en": "Fixed: list of versions, order in the tutorial",
                 "de": "Behoben: Versionsliste, Reihenfolge in der Anleitung",

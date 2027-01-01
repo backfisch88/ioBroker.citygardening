@@ -1,84 +1,151 @@
-![Logo](admin/citygardening.png)
+<p align="center">
+  <img src="admin/citygardening.png" alt="Citygardening" width="160">
+</p>
+
+[![NPM version](https://img.shields.io/npm/v/iobroker.citygardening.svg)](https://www.npmjs.com/package/iobroker.citygardening)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 # ioBroker.citygardening
 
-[![NPM version](https://img.shields.io/npm/v/iobroker.citygardening.svg)](https://www.npmjs.com/package/iobroker.citygardening)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Citygardening – your balcony waters itself from the rain barrel.**
 
-Waters balcony and garden from a rain barrel, with one or more pumps.
+Citygardening is an irrigation adapter for ioBroker. It waters the plants on your balcony, terrace or in your garden from a rain barrel, and it takes into account how warm it is, how much water is left in the barrel and whether it has rained.
 
-I built this adapter for my own balcony, where I have a rain barrel, two small pumps on smart plugs and an ultrasonic sensor for the level. It works with every switch, sensor and weather adapter that has states in ioBroker.
+I built the adapter for my own balcony with a rain barrel, two small pumps on smart plugs and an ultrasonic sensor for the water level. You can use it with every switch, sensor and weather adapter that has states in ioBroker. All you really need is a pump and a switch, every sensor is optional.
 
 **Deutsch:** [README.de.md](README.de.md)  
-**Guide:** [English](docs/en/tutorial.md) · [Deutsch](docs/de/tutorial.md)
+**Guides:** [English](docs/en/tutorial.md) · [Deutsch](docs/de/tutorial.md)
+
+---
 
 ## Features
 
-- Any number of pumps and zones, with or without valves
-- Level in liters from distance, water height, percent or liters. Without a sensor the consumption is calculated
-- Amount of water by weather, evaporation, calculated soil moisture or a soil moisture sensor
-- Starts by time, sunrise or sunset, also on certain days only
-- Weather from your own sensors or from the internet
-- Measures the flow of every zone and warns about leaks and clogged drippers
-- Learns how much water the rain brings and divides it if it runs short
-- Tells how many days the water will last
-- Vacation mode, frost protection and winter break
+### Barrel and water supply
+
+- Show the level in liters, measured as distance to the water, water height, percent or liters
+- Count the consumption by calculation if there is no level sensor
+- Measure bulgy or crooked barrels step by step
+- Show for how many days the water will last and warn in time
+- Divide the water if it runs short, so that important plants are cut last
+- Learn how many liters one millimeter of rain brings into the barrel
 - Refill from the water supply if you have a valve for it
-- Cards in the device manager, a widget for vis and vis-2, messages via Telegram, Pushover, email and others
+
+### Watering
+
+- Any number of pumps and watering zones, with or without valves
+- Amount of water to match the weather, the evaporation or the soil moisture (calculated or measured)
+- Start at a time of day or relative to sunrise and sunset, on certain days only if you like
+- Young plants get less water than fully grown ones
+- Weather values from your own sensors or from the internet
+- Vacation mode, frost protection and winter break
+
+### Monitoring
+
+- Measure the flow of every zone and warn about leaks or clogged hoses
+- Switch off pumps that run dry (with a power reading)
+- Messages via Telegram, Pushover, email and other adapters, with a daily report if you like
+
+### Operation
+
+- Cards for barrel, pumps and zones with buttons to water and stop
+- Widget for vis and vis-2
+- Watering zones can be used as a switchable device in the Devices tab of ioBroker
+
+---
 
 ## Requirements
 
 - Node.js 22 or newer
 - js-controller 6.0.11 or newer
 - admin 7.6.20 or newer
+- At least one pump that can be switched through a state
 
 ## Installation
 
-Install via ioBroker Admin UI.
+1. Install the adapter **citygardening** in the ioBroker admin.
+2. Create an instance.
+3. Open the settings of the instance and fill them in as described below.
 
 ## Getting started
 
-1. **Barrel:** select the level sensor and enter the distances of the full and the empty barrel.
-2. **Pumps:** select the switch of every pump, and its power reading if there is one.
-3. **Zones:** create a zone for everything that is watered together and select its pump.
-4. **Start times:** create at least one. Without a start time the adapter does not water on its own.
-5. **Weather:** enter what you have. The rest can stay empty.
+1. **Describe the barrel:** select the level sensor and enter the readings of the full and the empty barrel. Without a sensor the capacity in liters is enough.
+2. **Create pumps:** for every pump, select the state that switches it on and off.
+3. **Create zones:** put all plants that get water together into one zone and select its pump.
+4. **Set start times:** create at least one. Without a start time the adapter does not water on its own.
+5. **Enter weather values:** select the states you have. The other fields can stay empty.
 
-Save, then start each zone once by hand and watch it. The [guide](docs/en/tutorial.md) explains everything in detail.
+Then save and start each zone once by hand. This shows you whether enough water arrives everywhere. The [guide](docs/en/tutorial.md) explains every step in detail.
+
+---
 
 ## Safety
 
-- Every pump has a maximum runtime, also if you switch it on by hand.
-- With a power reading the adapter stops pumps that draw no power. If a pump keeps running after the switch-off command, it repeats the command and sends a message.
+- Every pump has a maximum runtime. It also applies if you switch the pump on by hand.
+- With a power reading the adapter switches off a pump that draws too little power, for example because it runs dry.
+- If a pump keeps running after the switch-off command, the adapter repeats the command and sends a message.
 - After a restart, running pumps are switched off.
-- **If ioBroker or the network is down, the adapter cannot switch off a pump anymore.** Set a limit in the plug as well, for Tasmota for example with `PulseTime`.
-- Refill from the water supply only with a free outlet above the barrel, so that no barrel water gets into the drinking water. A separate leak protection is still a good idea.
+- **If ioBroker or the network is down, the adapter cannot switch off a pump anymore.** Set a maximum on-time in the plug itself as well, for Tasmota for example with `PulseTime`.
+- Refill from the water supply only with a free outlet above the barrel, so that no barrel water gets into the drinking water. An additional leak protection is a good idea.
 
-## Important states
+---
 
-| State | Meaning |
+## States
+
+### Control
+
+| State | Description |
 | --- | --- |
-| `control.automatic` | Automatic on or off |
-| `control.pause` | Pauses today, or tomorrow if nothing is left today |
-| `control.pauseToday`, `control.pauseTomorrow`, `control.pauseUntil` | Pause for today, tomorrow or until a date |
-| `control.resume` | Ends the pause and the winter break |
-| `control.vacation`, `control.vacationUntil` | Vacation mode, checks whether the water lasts |
-| `control.emergencyStop` | Stops everything |
-| `control.schedule` | Start times as JSON, can be changed by a visualization. The instance restarts afterwards |
-| `barrel.level`, `barrel.percent`, `barrel.daysLeft` | Water in the barrel |
-| `barrel.raining` | It is raining |
-| `barrel.rainYield`, `barrel.rainExpected` | Learned liters per mm of rain, water expected within 24 hours |
-| `barrel.divided`, `zones.<name>.share` | The water is divided, share of the normal amount |
-| `barrel.ignoreSensor` | Keeps watering with a broken level sensor |
-| `zones.<name>.start`, `zones.<name>.stop` | Water with the calculated duration, stop |
-| `zones.<name>.active`, `zones.<name>.manualDuration` | Water with your own duration |
-| `zones.<name>.nextRun`, `zones.<name>.lastResult` | Next start, reason of the last decision |
-| `zones.<name>.baseDuration`, `zones.<name>.flowCorrection` | Basic duration and flow correction without opening the settings |
+| `control.automatic` | Switch the automatic on or off |
+| `control.pause` | No more watering today. If nothing is left today, the pause applies to tomorrow |
+| `control.pauseToday`, `control.pauseTomorrow`, `control.pauseUntil` | Pause for today, for tomorrow or until a date |
+| `control.resume` | End the pause and the winter break |
+| `control.vacation`, `control.vacationUntil` | Switch on the vacation mode and check whether the water lasts until you return |
+| `control.emergencyStop` | Stop all pumps immediately |
+| `control.schedule` | Start times as JSON, for example to change them from a visualization. The instance restarts afterwards |
+
+### Barrel
+
+| State | Description |
+| --- | --- |
+| `barrel.level`, `barrel.percent` | Water in the barrel in liters and in percent |
+| `barrel.daysLeft` | For how many days the water will last |
+| `barrel.raining` | Rain is filling the barrel |
+| `barrel.rainYield` | Learned liters per millimeter of rain |
+| `barrel.rainExpected` | Water expected from rain within 24 hours |
+| `barrel.divided` | The water is being divided |
+| `barrel.ignoreSensor` | Keep watering although the level sensor is broken |
+
+### Zones
+
+| State | Description |
+| --- | --- |
+| `zones.<name>.start`, `zones.<name>.stop` | Water with the calculated duration or stop |
+| `zones.<name>.active`, `zones.<name>.manualDuration` | Water with your own duration in seconds |
+| `zones.<name>.nextRun` | Next start |
+| `zones.<name>.lastResult` | Why the zone was or was not watered last time |
+| `zones.<name>.baseDuration`, `zones.<name>.flowCorrection` | Change basic duration and flow without opening the settings |
+| `zones.<name>.share` | Share of the normal amount while the water is divided |
+
+### Overview and statistics
+
+| State | Description |
+| --- | --- |
 | `status.preview` | Starts of the next 24 hours and whether they will run |
-| `status.summary` | Everything for the widget as JSON |
-| `statistics.*` | 7 and 30 days, trend, last 80 runs |
+| `status.summary` | All values for the widget as JSON |
+| `statistics.*` | Consumption in 7 and 30 days, trend and the last 80 runs |
 
 For the valve type of the HomeKit adapters use `zones.<name>.active`, `running`, `manualDuration` and `remaining`.
+
+---
+
+## Documentation
+
+- [Guide in English](docs/en/tutorial.md)
+- [Anleitung auf Deutsch](docs/de/tutorial.md)
+
+## Feedback
+
+Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.citygardening/issues).
 
 ## Changelog
 
@@ -86,6 +153,11 @@ For the valve type of the HomeKit adapters use `zones.<name>.active`, `running`,
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.2 (2027-01-01)
+
+- (backfisch88) Fixed: zones show up correctly in the Devices tab
+- (backfisch88) Changed: README and guide rewritten
 
 ### 0.2.1 (2027-01-01)
 

@@ -1,158 +1,270 @@
-# Setting up Citygardening
+# Citygardening – Guide
 
-[Deutsch](../de/tutorial.md) · [README](../../README.md)
+With Citygardening, ioBroker waters your plants from a rain barrel. This guide shows you how to set up the barrel, the pumps and the zones, what the individual settings do and how to use the adapter in everyday life.
 
-1. [Barrel](#barrel)
-2. [Pumps](#pumps)
-3. [Zones](#zones)
-4. [Start times](#start-times)
-5. [Weather](#weather)
-6. [First test](#first-test)
-7. [Everyday use](#everyday-use)
-8. [Barrel on a downpipe](#barrel-on-a-downpipe)
-9. [If water runs short](#if-water-runs-short)
-10. [Vacation](#vacation)
-11. [Frost and winter](#frost-and-winter)
-12. [Messages](#messages)
-13. [If something does not work](#if-something-does-not-work)
+You find requirements, features and states in the [README](../../README.md).
 
-## Barrel
+Deutsche Version: [Anleitung](../de/tutorial.md)
 
-Select what your sensor delivers. For an ultrasonic sensor this is "Distance to the water". You then need three values:
+---
 
-- **Distance from sensor to bottom:** reading of the completely empty barrel
-- **Distance when full**
-- **Distance when the pump draws air:** usually a few centimeters above the bottom
+## Contents
 
-For a round or rectangular barrel you also enter the diameters or the lengths of the sides. The adapter calculates the liters from them.
+1. [How the adapter works](#how-the-adapter-works)
+2. [Setting up the barrel](#setting-up-the-barrel)
+3. [Creating pumps](#creating-pumps)
+4. [Creating watering zones](#creating-watering-zones)
+5. [Setting the amount of water](#setting-the-amount-of-water)
+6. [Sun, roof and rain](#sun-roof-and-rain)
+7. [Start times](#start-times)
+8. [Weather data](#weather-data)
+9. [Testing your setup](#testing-your-setup)
+10. [Everyday use](#everyday-use)
+11. [Citygardening in the Devices tab of ioBroker](#citygardening-in-the-devices-tab-of-iobroker)
+12. [Barrel on a downpipe](#barrel-on-a-downpipe)
+13. [If water runs short](#if-water-runs-short)
+14. [Vacation](#vacation)
+15. [Frost and winter break](#frost-and-winter-break)
+16. [Messages](#messages)
+17. [If something does not work](#if-something-does-not-work)
 
-![Sensor and shape of the barrel](../images/barrelEn.png)
+---
 
-If your barrel is bulgy or crooked, it is better to measure it. On the card "Rain barrel" in the tab "Devices", the pencil starts a measurement: empty the barrel, pour in 5 to 10 liters, enter the amount, repeat. In the end you have a table that fits your barrel.
+## How the adapter works
 
-Without a sensor, enter the usable capacity and press "The barrel was filled" on the card when it is full again. In between the adapter counts the consumption.
+Citygardening knows three building blocks:
 
-If the sensor jumps, increase "Values for the median". Jumps above "Largest jump" only count once they are confirmed.
+- **The barrel** is your water supply.
+- **A pump** takes the water out of the barrel. The adapter switches it with a smart plug or a relay.
+- **A watering zone** is a group of plants that get water together, for example all tomato pots on one hose.
 
-## Pumps
+At the start times you set, the adapter checks for every zone whether it needs water and how long the pump has to run for it.
 
-Every pump needs its own switch. If two pumps share one plug, create them as one pump.
+---
 
-If the plug measures the power, select that state. For "Pump runs from", enter a value that your pump always exceeds while it is running. If it draws less, the adapter switches it off and reports a fault. The plug should send the power at least every 10 to 20 seconds, otherwise the adapter reacts too late.
+## Setting up the barrel
 
-The maximum runtime always applies, also if you switch on the pump by hand.
+In the tab "Barrel", first select what your level sensor delivers. An ultrasonic sensor, for example, measures the distance to the water. The adapter then needs three readings:
 
-## Zones
+| Setting | What you enter |
+| --- | --- |
+| Distance from sensor to bottom | The reading of the completely empty barrel |
+| Distance when full | The reading of the full barrel |
+| Distance when the pump draws air | The reading at which the pump gets no more water, usually a few centimeters above the bottom |
 
-A zone is everything that is watered together. With valves, one pump can water several zones.
+For a round or rectangular barrel you also enter the diameters or the lengths of the sides. The adapter calculates from them how many liters are in the barrel.
 
-![Settings of a zone](../images/zoneEn.png)
+<p align="center"><img src="../images/barrelEn.png" width="600" alt="Sensor and shape of the barrel"><br><sub>Here you select the sensor and describe the shape of the barrel.</sub></p>
 
-### Amount of water
+### Measuring bulgy barrels
+
+If your barrel is bulgy or crooked, the calculated number of liters is not exact. In that case you can measure the barrel:
+
+1. Empty the barrel.
+2. Open the tab "Devices" and tap "Measure the barrel" on the card "Rain barrel".
+3. Pour in 5 to 10 liters of water and enter the amount.
+4. Repeat this until the barrel is full and save the points.
+
+The adapter remembers the matching number of liters for every water height.
+
+### Without a level sensor
+
+You can also use the adapter without a sensor. Enter how many liters the pump can take out of the full barrel. The adapter subtracts the estimated consumption after every watering. When the barrel is full again, tap "The barrel was filled" on the card.
+
+### If the readings jump
+
+Ultrasonic sensors sometimes deliver single wrong values, so the adapter smooths them. If that is not enough, increase "Values for the median". The adapter only takes over jumps above "Largest jump" after they have been confirmed several times.
+
+---
+
+## Creating pumps
+
+Create an entry for every pump in the tab "Pumps" and select the state that switches it on and off. Two pumps on the same plug always run together, so create them as one pump.
+
+### Measuring the power
+
+Some plugs measure how much power is drawn. Select this state if your plug can do that. Under "Pump runs from", enter a number of watts that your pump always exceeds in normal operation. If the reading stays below it, the adapter switches the pump off and reports a fault.
+
+The plug should send its reading at least every 10 to 20 seconds. Otherwise the adapter notices a pump running dry too late.
+
+### Maximum runtime
+
+For every pump you set how long it may run at most. This limit always applies, also if you switch the pump on by hand.
+
+---
+
+## Creating watering zones
+
+Create a zone in the tab "Zones", give it a name and select the pump. If you have solenoid valves, one pump can water several zones one after the other. In that case you also select the valve of every zone.
+
+<p align="center"><img src="../images/zoneEn.png" width="600" alt="Settings of a zone"><br><sub>The settings of a zone with pump, amount of water and basic duration.</sub></p>
+
+---
+
+## Setting the amount of water
+
+For every zone you choose what the amount of water depends on:
 
 | Setting | How the adapter waters | What you need |
 | --- | --- | --- |
 | Duration by weather | At every start time, longer on hot and dry days | Basic duration |
-| Combined | As much as has evaporated since the last run. If hardly anything has evaporated, the start is skipped | Basic duration, direction |
-| Calculated soil moisture | Only below a limit, calculated from area and soil | Area, soil, plants, direction |
-| Soil moisture sensor | Only below a limit, duration by weather | Sensor, basic duration |
+| Combined | It replaces the water that has evaporated since the last watering. If hardly anything has evaporated, the start is skipped | Basic duration, direction of the balcony |
+| Calculated soil moisture | Only when the soil is too dry according to the calculation | Area, soil, plants, direction |
+| Soil moisture sensor | Only when the sensor measures too little moisture | Sensor, basic duration |
 
-I recommend "Combined".
+"Combined" suits most balconies because you need no additional sensor for it.
 
 ### Basic duration
 
-The basic duration is the time your fully grown plants need on a normal summer day. The best choice is the time that has worked for you so far. If you do not know it, start short and check the soil after a few days.
+The basic duration is the time the pump should run on a normal summer day so that fully grown plants get enough water. If you have been watering with a fixed time so far, use that one. Otherwise start with a short time and check with a finger after a few days whether the soil is still moist.
 
-With "Combined", `zones.<name>.demand` shows how much is missing right now. 100 % is one normal summer day.
-
-### Sun and roof
-
-Select the direction in which the balcony looks. This tells the adapter when the sun shines on the plants.
-
-Two angles narrow this down. Both say how high the sun stands above the horizon, seen from the plants:
-
-- **Sun only above a height of:** below this, houses or trees hide the sun. 0 with a free view.
-- **Roof starts at a height of:** above this, the sun is behind the roof. 90 without a roof.
-
-You can find the angle of the roof with a folding rule. From the plants, measure how far the edge of the roof is above them and how far away it is horizontally:
-
-| Edge of the roof | Angle |
-| --- | --- |
-| half as high as it is far away | 27° |
-| as high as it is far away | 45° |
-| twice as high as it is far away | 63° |
-
-For a translucent roof, also enter how much light passes it: about 75 % for clear plastic, less if it is cloudy, 0 for a solid roof.
-
-Check the result with `zones.<name>.inSun`. This state tells whether the sun can reach the zone right now.
+With "Combined", the state `zones.<name>.demand` shows how much water the zone is missing right now. 100 % is the demand of a normal summer day.
 
 ### Young plants
 
-Young plants need less water. Select the kind under "Demand over the season" and enter the day of planting. Tomatoes then get half of the amount at first, all of it after ten weeks and less again towards the end.
+Freshly planted tomatoes or flowers only have a few leaves, so they use less water than fully grown plants. To keep them from standing too wet, select the kind of plant under "Demand over the season" and enter the day under "Planted on".
 
-### Soil moisture without a sensor
+The adapter then reduces the amount of water automatically. Tomatoes, cucumbers and peppers get half of it during the first three weeks. The amount then rises to the full value by the tenth week and falls again towards the end of the harvest. Balcony flowers and herbs have similar curves of their own. If you always want the same amount, keep "Always the same".
 
-"Calculated soil moisture" needs the area and the water the soil can store, about 1 l/m² per centimeter of depth. Wind and brightness improve the result. Place a brightness sensor in the open, not in the shade of the balcony.
+### Calculated soil moisture
+
+With this setting the adapter estimates how moist the soil is without a sensor in it. It takes into account what evaporates, how much it has rained and what it has watered. It needs two values:
+
+- **Area:** the surface of the soil in all pots and boxes of the zone, in square meters.
+- **Water the soil can store:** about 1 l/m² per centimeter of soil depth. A box 20 cm deep stores about 20 l/m².
+
+The estimate gets better if you also enter wind and brightness in the tab "Weather". The brightness sensor should measure under the open sky and not in the shade of the balcony.
+
+---
+
+## Sun, roof and rain
+
+Plants in the sun use more water than plants in the shade. So select for every zone which direction the balcony faces.
+
+Two angles describe when something hides the sun. Both say how high the sun stands above the horizon, seen from the plants:
+
+- **Sun only above a height of:** if the sun is lower, the zone is in the shade of houses or trees opposite. With a free view enter 0.
+- **Roof starts at a height of:** if the sun is higher, it has disappeared behind the roof or the balcony above. Without a roof enter 90.
+
+You find the angle of the roof with a folding rule. From the plants, measure how far the edge of the roof is above them and how far away it is horizontally:
+
+| Position of the edge | Angle |
+| --- | --- |
+| Half as high as it is far away | 27° |
+| As high as it is far away | 45° |
+| Twice as high as it is far away | 63° |
+
+If the roof is translucent, also enter how much light passes it: about 75 % for clear plastic, less if it is cloudy, 0 for a solid roof.
+
+Only tick "Gets rain" for zones that really get wet when it rains. If everything is under a roof, leave it unticked.
+
+The state `zones.<name>.inSun` shows whether your values fit. It is `true` as long as the sun can reach the zone.
+
+---
 
 ## Start times
 
-Without a start time the adapter does not water on its own. One in the morning for all zones is enough to begin with.
+The adapter only waters at the times you create in the tab "Start times". To begin with, one start time in the morning for all zones is enough.
 
-A second one in the evening helps on hot days. In the example it starts one hour before sunset, and only if the day reaches at least 28 °C.
+A second one in the evening helps on hot days. In the example it starts one hour before sunset, but only on days that reach at least 28 °C.
 
-![Start time for hot evenings](../images/startTimeEn.png)
+<p align="center"><img src="../images/startTimeEn.png" width="600" alt="Start time for hot evenings"><br><sub>An additional start time for hot days.</sub></p>
 
-With "Only once" a start time runs a single time and then switches itself off. If public holidays should be different, select a state that is `true` on public holidays.
+If a start time should run only a single time, tick "Only once". If public holidays need other times, select a state that is `true` on public holidays.
 
-## Weather
+---
 
-Enter what you have. Without a temperature, "Duration by weather" always uses the basic duration.
+## Weather data
 
-If something is missing, tick "Load missing values from the internet". The values come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), free for non-commercial use and without registration. Your own states come first. Only your location is transmitted, rounded to two decimals.
+In the tab "Weather", enter the states you have, for example from a weather adapter or your own weather station. All fields are optional. Without a temperature, however, "Duration by weather" cannot adjust the time and always uses the basic duration.
 
-Expected rain only counts for zones with "Gets rain". If everything is under a roof, leave it unticked.
+If you are missing values, tick "Load missing values from the internet". The adapter then gets them from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). The service is free for non-commercial use and needs no registration. Your own states always come first. Only your location is sent to the service, rounded to two decimals.
 
-## First test
+---
 
-1. Save and open the tab "Devices".
-2. Press "Water with the calculated duration" on the card of a zone and go there: does water arrive everywhere?
-3. Compare the level before and after.
+## Testing your setup
 
-With a level sensor the adapter measures the flow after every run of at least 20 seconds. Without one, use the pencil on the card of the zone: put the hose into a bucket, let the pump run, enter the liters.
+Check every zone yourself after setting it up:
+
+1. Save the settings.
+2. Open the tab "Devices" and tap "Water with the calculated duration" on the card of the zone.
+3. Look at the plants while it runs. Does water drip or flow at every pot, or does one stay dry because a hose has slipped or is clogged?
+4. Compare the level before and after to see whether the consumption is about right.
+
+### Measuring the flow
+
+The adapter has to know how much water flows through a zone per minute. With a level sensor it measures this itself after every watering of at least 20 seconds.
+
+Without a sensor you measure it once by hand: put the hose into a bucket and tap "Measure the flow with a bucket" on the card of the zone. The pump then runs for 60 seconds. Afterwards enter how many liters are in the bucket.
+
+---
 
 ## Everyday use
 
-At the top you can stop everything or pause the automatic. On each zone you can water, stop and switch off its automatic. Behind the blue symbol you water with your own duration.
+In the tab "Devices" you see cards for the barrel, the pumps and the zones. At the top you can stop everything or pause the automatic. On the card of a zone you can water, stop and switch off the automatic of this zone. With "Water now" you decide yourself how long to water.
 
-![Cards in the device manager](../images/devicesEn.png)
+<p align="center"><img src="../images/devicesEn.png" width="600" alt="Cards in the device manager"><br><sub>Barrel, pumps and zones as cards.</sub></p>
 
-For vis and vis-2 there is the widget "Citygardening".
+For vis and vis-2 there is also the widget "Citygardening".
+
+---
+
+## Citygardening in the Devices tab of ioBroker
+
+The adapter "Devices" (`devices`) shows the devices of all adapters in one place. Other adapters, for example for visualization or voice assistants, use the same detection.
+
+For a watering zone to appear there, assign a room or a function to it:
+
+1. Open "Objects" in the admin and look for `citygardening.0.zones`.
+2. Assign a room such as "Balcony" to the entry of the zone, for example `citygardening.0.zones.tomatoes`.
+3. Open the tab "Devices".
+
+The zone is detected as a switchable device. Switching it on waters with the duration from `zones.<name>.manualDuration`, switching it off stops the watering.
+
+---
 
 ## Barrel on a downpipe
 
-If the barrel hangs on a downpipe, tick "The barrel is filled by rain". While it rains, the level may only rise and there is no overflow warning. If you fill the barrel by hand in dry weather, the adapter still warns you.
+If your barrel is filled by a downpipe, tick "The barrel is filled by rain" in the tab "Barrel". While it rains, the level may then only rise, and you get no overflow warning. If you fill the barrel by hand in dry weather, the adapter still warns you before it overflows.
 
-It recognizes rain by a yes/no state, a rain counter or the weather from the internet.
+The adapter recognizes rain by a rain sensor (yes/no), a rain counter or the weather from the internet.
 
-After each rain it learns how many liters one millimeter brings. With a forecast it then knows how much water is coming. I only count on 70 % of it, because forecasts often promise too much. If it rains and nothing arrives, you get a message. Usually the filter is clogged or the inlet is closed.
+After each rain it learns how many liters one millimeter of rain brings into your barrel. Together with the weather forecast it then estimates how much water will be added within the next 24 hours. Forecasts often promise more rain than falls, so it only counts on 70 % of it. If it rains and nothing arrives in the barrel, you get a message. Usually the filter is clogged or the inlet is closed.
+
+---
 
 ## If water runs short
 
-With "Divide the water" the adapter waters less in time, so that the water lasts for the days you have set. Important zones are reduced last. They get at least 70 %, normal ones 50 % and less important ones 30 %.
+If you switch on "Divide the water", the adapter starts early to water a bit less, so that the supply lasts for the number of days you have set. For every zone you set how important it is:
+
+| Importance | Gets at least |
+| --- | --- |
+| Important, reduce last | 70 % |
+| Normal | 50 % |
+| Less important, reduce first | 30 % |
+
+---
 
 ## Vacation
 
-Enter the day you come back in `control.vacationUntil`, for example `2027-08-14`. You are then told whether the water lasts until then. During a vacation the adapter waters with 80 % of the normal amount. You can change this in the tab "Messages".
+Enter the date of your return in the state `control.vacationUntil`, for example `2027-08-14`. The adapter then tells you whether the water lasts until then. During the vacation it waters with 80 % of the normal amount. You change this value in the tab "Messages".
 
-## Frost and winter
+---
 
-The adapter does not water during frost. If frost is coming after mild days, you get one message, so that you can protect barrel, pump and hoses. This needs the lowest temperature of the night or the weather from the internet.
+## Frost and winter break
 
-The winter break starts on cold days, by date, or both. With a date it ends on its own after the last day, as soon as it is warm enough. Without a date you only get a reminder in spring and end it with "End pause".
+The adapter does not water during frost. When the first frost follows mild days, it sends you a message so that you can protect barrel, pump and hoses. For this it needs the lowest temperature of the night, either from a state of your own or from the internet.
+
+There are two ways to start the winter break, and you can combine them:
+
+- **By temperature:** the break starts when the days stay cold. In spring the adapter reminds you, and you end the break with "End pause".
+- **By date:** the break lasts from the first to the last day you enter. Afterwards it ends on its own as soon as it is warm enough.
+
+---
 
 ## Messages
 
-Select the instance, for example `telegram.0`, and send a test message. If you like, you get a daily report in the evening.
+In the tab "Messages", select the adapter that should send you messages, for example `telegram.0`, and send a test message. If you like, you get a daily report in the evening.
 
 For adapters that are not supported directly, enter the command and your own message as JSON:
 
@@ -160,16 +272,30 @@ For adapters that are not supported directly, enter the command and your own mes
 { "area": "Balcony", "type": "{{type}}", "text": "{{text}}" }
 ```
 
+---
+
 ## If something does not work
 
-**Nothing was watered.** The reason is in `zones.<name>.lastResult`, for example "skipped: frost (-1.8 °C)". `status.preview` shows what is planned for the next 24 hours.
+### Nothing was watered
 
-**The pump stops after a few seconds.** It draws less power than entered under "Pump runs from". Lower the value, or check whether the pump runs dry.
+You find the reason in the state `zones.<name>.lastResult`, for example "skipped: frost (-1.8 °C)". What is planned for the next 24 hours is listed in `status.preview`.
 
-**Message about a possible leak or a clogged zone.** The consumption no longer fits the learned flow. If you have changed the hoses, press `zones.<name>.resetFlow` and the adapter learns again.
+### The pump stops after a few seconds
 
-**The level sensor is broken.** Set `barrel.ignoreSensor` to `true`. The adapter then calculates the consumption until the sensor works again.
+The plug then measures fewer watts than you entered under "Pump runs from". First check whether the pump runs dry. If it runs normally, enter a lower value.
 
-**Refilling is locked.** This happens if the level does not rise, the sensor is silent or the maximum time is reached. Check valve and hose, then set `barrel.refillLocked` to `false`.
+### Message about a leak or a clogged zone
 
-If you find a bug, please open an [issue](https://github.com/backfisch88/ioBroker.citygardening/issues).
+The measured consumption no longer fits the learned flow. Check hoses and drippers. If you have changed something on purpose, press `zones.<name>.resetFlow` and the adapter learns the flow again.
+
+### The level sensor is broken
+
+Set the state `barrel.ignoreSensor` to `true`. The adapter then calculates the consumption until the sensor works again.
+
+### Refilling is locked
+
+The adapter locks the refill if the level does not rise, the sensor delivers no values or the maximum time is reached. Check valve and hose, then set `barrel.refillLocked` to `false`.
+
+---
+
+If you find a bug or have a wish, please open an [issue on GitHub](https://github.com/backfisch88/ioBroker.citygardening/issues).

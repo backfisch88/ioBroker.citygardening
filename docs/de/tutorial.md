@@ -1,158 +1,270 @@
-# Citygardening einrichten
+# Citygardening – Anleitung
 
-[English](../en/tutorial.md) · [README](../../README.de.md)
+Mit Citygardening gießt ioBroker deine Pflanzen aus einem Regenfass. Diese Anleitung zeigt dir, wie du Fass, Pumpen und Zonen einrichtest, was die einzelnen Einstellungen bewirken und wie du den Adapter im Alltag bedienst.
 
-1. [Fass](#fass)
-2. [Pumpen](#pumpen)
-3. [Zonen](#zonen)
-4. [Startzeiten](#startzeiten)
-5. [Wetter](#wetter)
-6. [Erster Test](#erster-test)
-7. [Bedienen](#bedienen)
-8. [Fass am Regenrohr](#fass-am-regenrohr)
-9. [Wenn das Wasser knapp wird](#wenn-das-wasser-knapp-wird)
-10. [Urlaub](#urlaub)
-11. [Frost und Winter](#frost-und-winter)
-12. [Meldungen](#meldungen)
-13. [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
+Voraussetzungen, Funktionen und Datenpunkte findest du in der [README](../../README.de.md).
 
-## Fass
+English version: [Tutorial](../en/tutorial.md)
 
-Wähle aus, was dein Sensor liefert. Bei einem Ultraschallsensor ist das „Abstand zum Wasser“. Danach brauchst du drei Maße:
+---
 
-- **Abstand Sensor bis Boden:** Messwert bei ganz leerem Fass
-- **Abstand bei vollem Fass**
-- **Abstand, ab dem die Pumpe Luft zieht:** meistens ein paar Zentimeter über dem Boden
+## Inhalt
 
-Bei einem runden oder eckigen Fass trägst du noch Durchmesser oder Kantenlängen ein, daraus rechnet der Adapter die Liter aus.
+1. [So arbeitet der Adapter](#so-arbeitet-der-adapter)
+2. [Das Fass einrichten](#das-fass-einrichten)
+3. [Pumpen anlegen](#pumpen-anlegen)
+4. [Gießzonen anlegen](#gießzonen-anlegen)
+5. [Wassermenge festlegen](#wassermenge-festlegen)
+6. [Sonne, Dach und Regen](#sonne-dach-und-regen)
+7. [Startzeiten](#startzeiten)
+8. [Wetterdaten](#wetterdaten)
+9. [Die Anlage testen](#die-anlage-testen)
+10. [Im Alltag bedienen](#im-alltag-bedienen)
+11. [Citygardening im Geräte-Tab von ioBroker](#citygardening-im-geräte-tab-von-iobroker)
+12. [Fass am Regenrohr](#fass-am-regenrohr)
+13. [Wenn das Wasser knapp wird](#wenn-das-wasser-knapp-wird)
+14. [Urlaub](#urlaub)
+15. [Frost und Winterpause](#frost-und-winterpause)
+16. [Meldungen](#meldungen)
+17. [Wenn etwas nicht klappt](#wenn-etwas-nicht-klappt)
 
-![Sensor und Form des Fasses](../images/barrelDe.png)
+---
 
-Ist dein Fass bauchig oder schief, miss es lieber aus. Auf der Karte „Regenfass“ im Reiter „Geräte“ startet der Stift eine Messung: Fass leeren, 5 bis 10 Liter einfüllen, Menge eintragen, wiederholen. Am Ende hast du eine Tabelle, die zu deinem Fass passt.
+## So arbeitet der Adapter
 
-Ohne Sensor trägst du den nutzbaren Inhalt ein und drückst auf der Karte „Fass wurde aufgefüllt“, wenn es wieder voll ist. Dazwischen zählt der Adapter den Verbrauch mit.
+Citygardening kennt drei Bausteine:
 
-Springt der Sensor, erhöhe „Werte für den Median“. Sprünge, die größer sind als „Größter Sprung“, zählen erst, wenn sie sich bestätigen.
+- **Das Fass** ist dein Wasservorrat.
+- **Eine Pumpe** holt das Wasser aus dem Fass. Der Adapter schaltet sie über eine schaltbare Steckdose oder ein Relais.
+- **Eine Gießzone** ist eine Gruppe von Pflanzen, die gemeinsam Wasser bekommt, zum Beispiel alle Tomatenkübel an einem Schlauch.
 
-## Pumpen
+Zu den eingestellten Startzeiten prüft der Adapter für jede Zone, ob sie Wasser braucht und wie lange die Pumpe dafür laufen muss.
 
-Jede Pumpe braucht einen eigenen Schalter. Hängen zwei Pumpen an einer Steckdose, lege sie als eine Pumpe an.
+---
 
-Misst die Steckdose die Leistung, trage sie ein. Bei „Pumpe läuft ab“ gehört ein Wert hin, den deine Pumpe im Betrieb sicher überschreitet. Zieht sie weniger, schaltet der Adapter sie ab und meldet eine Störung. Die Steckdose sollte die Leistung mindestens alle 10 bis 20 Sekunden senden, sonst reagiert der Adapter zu spät.
+## Das Fass einrichten
 
-Die maximale Laufzeit gilt immer, auch wenn du die Pumpe von Hand einschaltest.
+Wähle im Reiter „Fass“ zuerst aus, was dein Füllstandssensor liefert. Ein Ultraschallsensor misst zum Beispiel den Abstand zum Wasser. Dafür braucht der Adapter drei Messwerte:
 
-## Zonen
+| Einstellung | Was du einträgst |
+| --- | --- |
+| Abstand Sensor bis Boden | Den Messwert bei ganz leerem Fass |
+| Abstand bei vollem Fass | Den Messwert, wenn das Fass voll ist |
+| Abstand, ab dem die Pumpe Luft zieht | Den Messwert, bei dem die Pumpe kein Wasser mehr ansaugt, meist ein paar Zentimeter über dem Boden |
 
-Eine Zone ist alles, was zusammen gegossen wird. Hast du Ventile, kann eine Pumpe mehrere Zonen gießen.
+Bei einem runden oder eckigen Fass trägst du außerdem Durchmesser oder Kantenlängen ein. Daraus berechnet der Adapter, wie viele Liter im Fass sind.
 
-![Einstellungen einer Zone](../images/zoneDe.png)
+<p align="center"><img src="../images/barrelDe.png" width="600" alt="Sensor und Form des Fasses"><br><sub>Hier wählst du den Sensor aus und beschreibst die Form des Fasses.</sub></p>
 
-### Wassermenge
+### Bauchige Fässer ausmessen
+
+Ist dein Fass bauchig oder schief, stimmt die berechnete Literzahl nicht genau. Dann kannst du das Fass ausmessen:
+
+1. Leere das Fass.
+2. Öffne den Reiter „Geräte“ und tippe auf der Karte „Regenfass“ auf „Fass ausmessen“.
+3. Fülle 5 bis 10 Liter Wasser ein und trage die Menge ein.
+4. Wiederhole das, bis das Fass voll ist, und speichere die Punkte.
+
+Der Adapter merkt sich zu jeder Wasserhöhe die passende Literzahl.
+
+### Ohne Füllstandssensor
+
+Auch ohne Sensor kannst du den Adapter verwenden. Trage dazu ein, wie viele Liter die Pumpe aus dem vollen Fass entnehmen kann. Der Adapter zieht nach jedem Gießen den geschätzten Verbrauch ab. Ist das Fass wieder voll, tippst du auf der Karte auf „Fass wurde aufgefüllt“.
+
+### Wenn die Messwerte springen
+
+Ultraschallsensoren liefern manchmal einzelne falsche Werte. Der Adapter glättet sie deshalb. Reicht das nicht, erhöhe „Werte für den Median“. Große Sprünge, die über „Größter Sprung“ liegen, übernimmt der Adapter erst, wenn sie sich mehrmals bestätigen.
+
+---
+
+## Pumpen anlegen
+
+Lege im Reiter „Pumpen“ für jede Pumpe einen Eintrag an und wähle den Datenpunkt, der sie ein- und ausschaltet. Hängen zwei Pumpen an derselben Steckdose, laufen sie immer gemeinsam. Lege sie dann als eine Pumpe an.
+
+### Leistung messen
+
+Manche Steckdosen messen, wie viel Strom gerade fließt. Wähle diesen Datenpunkt aus, wenn deine Steckdose das kann. Unter „Pumpe läuft ab“ trägst du eine Wattzahl ein, die deine Pumpe im normalen Betrieb sicher überschreitet. Bleibt der Messwert darunter, schaltet der Adapter die Pumpe ab und meldet eine Störung.
+
+Die Steckdose sollte ihren Messwert mindestens alle 10 bis 20 Sekunden senden. Sonst bemerkt der Adapter eine trocken laufende Pumpe zu spät.
+
+### Maximale Laufzeit
+
+Für jede Pumpe legst du fest, wie lange sie höchstens laufen darf. Diese Grenze gilt immer, auch wenn du die Pumpe von Hand einschaltest.
+
+---
+
+## Gießzonen anlegen
+
+Lege im Reiter „Zonen“ eine Zone an, gib ihr einen Namen und wähle die Pumpe. Hast du Magnetventile eingebaut, kann eine Pumpe nacheinander mehrere Zonen gießen. Dann wählst du für jede Zone zusätzlich das Ventil aus.
+
+<p align="center"><img src="../images/zoneDe.png" width="600" alt="Einstellungen einer Zone"><br><sub>Die Einstellungen einer Zone mit Pumpe, Wassermenge und Grunddauer.</sub></p>
+
+---
+
+## Wassermenge festlegen
+
+Bei jeder Zone wählst du aus, wonach sich die Wassermenge richtet:
 
 | Einstellung | So gießt der Adapter | Das brauchst du |
 | --- | --- | --- |
-| Dauer nach Wetter | Bei jeder Startzeit, an heißen und trockenen Tagen länger | Grunddauer |
-| Kombiniert | So viel, wie seit dem letzten Mal verdunstet ist. Ist kaum etwas verdunstet, fällt der Start aus | Grunddauer, Ausrichtung |
-| Berechnete Bodenfeuchte | Erst unter einem Grenzwert, berechnet aus Fläche und Erde | Fläche, Erde, Pflanzen, Ausrichtung |
-| Bodenfeuchtesensor | Erst unter einem Grenzwert, Dauer nach Wetter | Sensor, Grunddauer |
+| Dauer nach Wetter | Zu jeder Startzeit, an heißen und trockenen Tagen länger | Grunddauer |
+| Kombiniert | Er ersetzt das Wasser, das seit dem letzten Gießen verdunstet ist. Ist kaum etwas verdunstet, fällt der Start aus | Grunddauer, Ausrichtung des Balkons |
+| Berechnete Bodenfeuchte | Erst wenn die Erde laut Berechnung zu trocken ist | Fläche, Erde, Pflanzen, Ausrichtung |
+| Bodenfeuchtesensor | Erst wenn der Sensor zu wenig Feuchte misst | Sensor, Grunddauer |
 
-Ich empfehle „Kombiniert“.
+Für die meisten Balkone passt „Kombiniert“ gut, weil du dafür keinen zusätzlichen Sensor brauchst.
 
 ### Grunddauer
 
-Die Grunddauer ist die Zeit, die deine ausgewachsenen Pflanzen an einem normalen Sommertag brauchen. Nimm am besten die Zeit, mit der du bisher gut gefahren bist. Kennst du sie nicht, fang kurz an und schau nach ein paar Tagen in die Erde.
+Die Grunddauer ist die Zeit, die die Pumpe an einem normalen Sommertag laufen soll, damit ausgewachsene Pflanzen genug Wasser bekommen. Hast du bisher mit einer festen Zeit gegossen, übernimm diese. Sonst beginne mit einer kurzen Zeit und prüfe nach ein paar Tagen mit dem Finger, ob die Erde noch feucht ist.
 
-Bei „Kombiniert“ zeigt `zones.<Name>.demand`, wie viel gerade fehlt. 100 % entspricht einem normalen Sommertag.
-
-### Sonne und Dach
-
-Stelle ein, wohin der Balkon schaut. Damit weiß der Adapter, wann die Sonne auf die Pflanzen scheint.
-
-Zwei Winkel grenzen das weiter ein. Beide sagen, wie hoch die Sonne über dem Horizont steht, von den Pflanzen aus gesehen:
-
-- **Sonne erst ab einer Höhe von:** Darunter verdecken Häuser oder Bäume die Sonne. Bei freier Sicht 0.
-- **Dach beginnt bei einer Höhe von:** Darüber steht die Sonne hinter dem Dach. Ohne Dach 90.
-
-Den Dachwinkel bekommst du mit einem Zollstock. Miss von den Pflanzen aus, wie hoch die Dachkante über ihnen liegt und wie weit sie waagerecht entfernt ist:
-
-| Dachkante | Winkel |
-| --- | --- |
-| halb so hoch wie weit weg | 27° |
-| genauso hoch wie weit weg | 45° |
-| doppelt so hoch wie weit weg | 63° |
-
-Bei einem durchsichtigen Dach trägst du noch ein, wie viel Licht durchkommt: etwa 75 % bei klarem Kunststoff, weniger bei trübem, 0 bei einem festen Dach.
-
-Ob es passt, siehst du an `zones.<Name>.inSun`. Der Datenpunkt sagt, ob die Sonne die Zone gerade erreichen kann.
+Bei „Kombiniert“ zeigt der Datenpunkt `zones.<Name>.demand`, wie viel Wasser der Zone gerade fehlt. 100 % entspricht dem Bedarf eines normalen Sommertags.
 
 ### Junge Pflanzen
 
-Junge Pflanzen brauchen weniger. Wähle bei „Bedarf nach Jahreszeit“ die Art und trage den Pflanztag ein. Tomaten bekommen dann am Anfang die Hälfte, nach zehn Wochen die volle Menge und gegen Ende wieder weniger.
+Frisch gepflanzte Tomaten oder Blumen haben erst wenige Blätter und verbrauchen deshalb weniger Wasser als ausgewachsene Pflanzen. Damit sie nicht zu nass stehen, wählst du bei „Bedarf nach Jahreszeit“ die Pflanzenart und trägst unter „Gepflanzt am“ den Tag ein.
 
-### Bodenfeuchte ohne Sensor
+Der Adapter kürzt die Wassermenge dann automatisch. Tomaten, Gurken und Paprika bekommen in den ersten drei Wochen die Hälfte. Danach steigt die Menge bis zur zehnten Woche auf den vollen Wert. Gegen Ende der Ernte sinkt sie wieder. Für Balkonblumen und Kräuter gelten eigene, ähnliche Verläufe. Willst du immer gleich viel gießen, lässt du die Auswahl auf „Immer gleich“.
 
-Für „Berechnete Bodenfeuchte“ brauchst du die Fläche und den Wasserspeicher des Bodens, etwa 1 l/m² je Zentimeter Erdtiefe. Mit Wind und Helligkeit wird das Ergebnis besser. Ein Helligkeitssensor gehört ins Freie, nicht in den Schatten des Balkons.
+### Berechnete Bodenfeuchte
+
+Bei dieser Einstellung schätzt der Adapter, wie feucht die Erde ist, ohne dass ein Sensor darin steckt. Er rechnet mit ein, was verdunstet, was es geregnet hat und was er gegossen hat. Dafür braucht er zwei Angaben:
+
+- **Fläche:** die Oberfläche der Erde in allen Töpfen und Kästen der Zone, in Quadratmetern.
+- **Wasserspeicher des Bodens:** wie viel Wasser die Erde halten kann. Als Faustregel gilt 1 l/m² je Zentimeter Erdtiefe. Ein 20 cm tiefer Kasten speichert also etwa 20 l/m².
+
+Genauer wird die Schätzung, wenn du im Reiter „Wetter“ auch Wind und Helligkeit einträgst. Der Helligkeitssensor sollte dafür frei unter dem Himmel messen und nicht im Schatten des Balkons.
+
+---
+
+## Sonne, Dach und Regen
+
+Pflanzen in der Sonne verbrauchen mehr Wasser als Pflanzen im Schatten. Wähle deshalb bei jeder Zone, in welche Himmelsrichtung der Balkon zeigt.
+
+Mit zwei Winkeln beschreibst du, wann etwas die Sonne verdeckt. Beide geben an, wie hoch die Sonne über dem Horizont steht, von den Pflanzen aus gesehen:
+
+- **Sonne erst ab einer Höhe von:** Steht die Sonne tiefer, liegt die Zone im Schatten von Häusern oder Bäumen gegenüber. Bei freier Sicht trägst du 0 ein.
+- **Dach beginnt bei einer Höhe von:** Steht die Sonne höher, ist sie hinter dem Dach oder dem Balkon darüber verschwunden. Ohne Dach trägst du 90 ein.
+
+Den Winkel zum Dach bestimmst du mit einem Zollstock. Miss von den Pflanzen aus, wie hoch die Dachkante über ihnen liegt und wie weit sie waagerecht entfernt ist:
+
+| Lage der Dachkante | Winkel |
+| --- | --- |
+| Halb so hoch wie weit entfernt | 27° |
+| Genauso hoch wie weit entfernt | 45° |
+| Doppelt so hoch wie weit entfernt | 63° |
+
+Ist das Dach lichtdurchlässig, trägst du außerdem ein, wie viel Licht durchkommt. Bei klarem Kunststoff sind das etwa 75 %, bei trübem weniger, bei einem festen Dach 0.
+
+Den Haken „Bekommt Regen“ setzt du nur bei Zonen, die wirklich nass werden, wenn es regnet. Steht alles unter einem Dach, lässt du ihn weg.
+
+Ob deine Angaben passen, zeigt der Datenpunkt `zones.<Name>.inSun`. Er ist `true`, solange die Sonne die Zone erreichen kann.
+
+---
 
 ## Startzeiten
 
-Ohne Startzeit gießt der Adapter nicht von selbst. Für den Anfang reicht eine am Morgen für alle Zonen.
+Der Adapter gießt nur zu den Zeiten, die du im Reiter „Startzeiten“ anlegst. Für den Anfang reicht eine Startzeit am Morgen für alle Zonen.
 
-Eine zweite am Abend lohnt sich an heißen Tagen. Im Beispiel startet sie eine Stunde vor Sonnenuntergang und nur, wenn es mindestens 28 °C warm wird.
+An heißen Tagen lohnt sich eine zweite am Abend. Im Beispiel startet sie eine Stunde vor Sonnenuntergang, aber nur an Tagen, an denen es mindestens 28 °C warm wird.
 
-![Startzeit für heiße Abende](../images/startTimeDe.png)
+<p align="center"><img src="../images/startTimeDe.png" width="600" alt="Startzeit für heiße Abende"><br><sub>Eine zusätzliche Startzeit für heiße Tage.</sub></p>
 
-Mit „Nur einmal“ läuft eine Startzeit ein einziges Mal und schaltet sich dann ab. Sollen Feiertage anders laufen, wähle einen Datenpunkt, der an Feiertagen `true` ist.
+Soll eine Startzeit nur ein einziges Mal laufen, setzt du den Haken bei „Nur einmal“. Sollen an Feiertagen andere Zeiten gelten, wählst du einen Datenpunkt aus, der an Feiertagen `true` ist.
 
-## Wetter
+---
 
-Trage ein, was du hast. Ohne Temperatur gießt „Dauer nach Wetter“ immer die Grunddauer.
+## Wetterdaten
 
-Fehlt dir etwas, setze den Haken bei „Fehlende Werte aus dem Internet laden“. Die Werte kommen von [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), für private Nutzung kostenlos und ohne Anmeldung. Eigene Datenpunkte haben Vorrang. Übertragen wird nur dein Standort, auf zwei Nachkommastellen gerundet.
+Im Reiter „Wetter“ trägst du die Datenpunkte ein, die du hast, zum Beispiel von einem Wetteradapter oder einer eigenen Wetterstation. Alle Felder sind freiwillig. Ohne Temperatur kann „Dauer nach Wetter“ die Zeit allerdings nicht anpassen und gießt immer die Grunddauer.
 
-Der erwartete Regen zählt nur für Zonen, bei denen „Bekommt Regen“ gesetzt ist. Steht alles unter einem Dach, lässt du den Haken weg.
+Fehlen dir Werte, setzt du den Haken bei „Fehlende Werte aus dem Internet laden“. Der Adapter holt sie dann von [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Der Dienst ist für die private Nutzung kostenlos und braucht keine Anmeldung. Deine eigenen Datenpunkte haben immer Vorrang. An den Dienst wird nur dein Standort übertragen, auf zwei Nachkommastellen gerundet.
 
-## Erster Test
+---
 
-1. Speichern und den Reiter „Geräte“ öffnen.
-2. Auf der Karte einer Zone „Mit berechneter Dauer gießen“ drücken und hingehen: Kommt überall Wasser an?
-3. Füllstand vorher und nachher vergleichen.
+## Die Anlage testen
 
-Mit Füllstandssensor misst der Adapter den Durchfluss nach jedem Lauf ab 20 Sekunden selbst. Ohne Sensor nimmst du den Stift auf der Karte der Zone: Schlauch in einen Eimer, Pumpe laufen lassen, Liter eintragen.
+Prüfe nach dem Einrichten jede Zone einmal selbst:
 
-## Bedienen
+1. Speichere die Einstellungen.
+2. Öffne den Reiter „Geräte“ und tippe auf der Karte der Zone auf „Mit berechneter Dauer gießen“.
+3. Schau dir währenddessen die Pflanzen an. Tropft oder fließt an jedem Topf Wasser, oder bleibt einer trocken, weil ein Schlauch verrutscht oder verstopft ist?
+4. Vergleiche den Füllstand vorher und nachher, ob der Verbrauch ungefähr passt.
 
-Oben stoppst du alles oder legst eine Pause ein. Auf jeder Zone kannst du gießen, stoppen und die Automatik dieser Zone ausschalten. Hinter dem blauen Symbol gießt du mit einer eigenen Dauer.
+### Durchfluss messen
 
-![Karten im Geräte-Manager](../images/devicesDe.png)
+Der Adapter muss wissen, wie viel Wasser je Minute durch eine Zone fließt. Mit Füllstandssensor misst er das nach jedem Gießen von mindestens 20 Sekunden selbst.
 
-Für vis und vis-2 gibt es das Widget „Citygardening“.
+Ohne Sensor misst du es einmal von Hand: Lege den Schlauch in einen Eimer und tippe auf der Karte der Zone auf „Durchfluss mit Eimer ausmessen“. Die Pumpe läuft dann 60 Sekunden. Trage danach ein, wie viele Liter im Eimer sind.
+
+---
+
+## Im Alltag bedienen
+
+Im Reiter „Geräte“ siehst du Karten für das Fass, die Pumpen und die Zonen. Oben kannst du alles stoppen oder die Automatik pausieren. Auf der Karte einer Zone kannst du gießen, stoppen und die Automatik dieser Zone ausschalten. Über „Jetzt gießen“ bestimmst du selbst, wie lange gegossen wird.
+
+<p align="center"><img src="../images/devicesDe.png" width="600" alt="Karten im Geräte-Manager"><br><sub>Fass, Pumpen und Zonen als Karten.</sub></p>
+
+Für vis und vis-2 gibt es außerdem das Widget „Citygardening“.
+
+---
+
+## Citygardening im Geräte-Tab von ioBroker
+
+Der Adapter „Geräte“ (`devices`) zeigt die Geräte aus allen Adaptern an einer Stelle. Andere Adapter, etwa für Visualisierung oder Sprachassistenten, nutzen dieselbe Erkennung.
+
+Damit eine Gießzone dort erscheint, weist du ihr einen Raum oder eine Funktion zu:
+
+1. Öffne im Admin „Objekte“ und suche `citygardening.0.zones`.
+2. Weise dem Eintrag der Zone, zum Beispiel `citygardening.0.zones.tomaten`, einen Raum wie „Balkon“ zu.
+3. Öffne den Tab „Geräte“.
+
+Die Zone wird als schaltbares Gerät erkannt. Einschalten gießt mit der Dauer aus `zones.<Name>.manualDuration`, ausschalten stoppt das Gießen.
+
+---
 
 ## Fass am Regenrohr
 
-Hängt das Fass an einem Regenrohr, setze den Haken bei „Fass wird über Regen gefüllt“. Solange es regnet, darf der Füllstand nur steigen, und es kommt keine Überlaufwarnung. Füllst du bei trockenem Wetter von Hand nach, warnt der Adapter weiterhin.
+Füllt sich dein Fass über ein Regenrohr, setzt du im Reiter „Fass“ den Haken bei „Fass wird über Regen gefüllt“. Während es regnet, darf der Füllstand dann nur steigen, und du bekommst keine Überlaufwarnung. Füllst du bei trockenem Wetter von Hand nach, warnt dich der Adapter weiterhin vor dem Überlaufen.
 
-Ob es regnet, erkennt er an einem Ja/Nein-Datenpunkt, an einem Regenzähler oder am Wetter aus dem Internet.
+Dass es regnet, erkennt der Adapter an einem Regensensor (Ja/Nein), an einem Regenzähler oder am Wetter aus dem Internet.
 
-Nach jedem Regen lernt er, wie viele Liter ein Millimeter bringt. Mit einer Vorhersage weiß er dann, wie viel Wasser kommt. Ich rechne nur 70 % davon ein, weil Vorhersagen oft zu viel versprechen. Kommt trotz Regen nichts an, bekommst du eine Meldung. Meist ist dann der Filter verstopft oder der Zulauf zu.
+Nach jedem Regen lernt er, wie viele Liter ein Millimeter Regen in dein Fass bringt. Zusammen mit der Wettervorhersage schätzt er dann, wie viel Wasser in den nächsten 24 Stunden dazukommt. Weil Vorhersagen oft mehr Regen versprechen, als fällt, rechnet er nur mit 70 % davon. Regnet es und im Fass kommt nichts an, bekommst du eine Meldung. Dann ist meist der Filter verstopft oder der Zulauf geschlossen.
+
+---
 
 ## Wenn das Wasser knapp wird
 
-Mit „Wasser einteilen“ gießt der Adapter rechtzeitig weniger, damit das Wasser für die eingestellten Tage reicht. Wichtige Zonen kürzt er zuletzt. Sie bekommen mindestens 70 %, normale 50 % und weniger wichtige 30 %.
+Aktivierst du „Wasser einteilen“, gießt der Adapter schon frühzeitig etwas weniger, damit der Vorrat für die eingestellte Zahl an Tagen reicht. Für jede Zone legst du fest, wie wichtig sie ist:
+
+| Wichtigkeit | Bekommt mindestens |
+| --- | --- |
+| Wichtig, zuletzt kürzen | 70 % |
+| Normal | 50 % |
+| Weniger wichtig, zuerst kürzen | 30 % |
+
+---
 
 ## Urlaub
 
-Trage bei `control.vacationUntil` ein, wann du zurück bist, zum Beispiel `2027-08-14`. Du erfährst dann, ob das Wasser bis dahin reicht. Im Urlaub gießt der Adapter mit 80 % der normalen Menge, das lässt sich im Reiter „Meldungen“ ändern.
+Trage in den Datenpunkt `control.vacationUntil` das Datum deiner Rückkehr ein, zum Beispiel `2027-08-14`. Der Adapter sagt dir dann, ob das Wasser bis dahin reicht. Während des Urlaubs gießt er mit 80 % der normalen Menge. Diesen Wert änderst du im Reiter „Meldungen“.
 
-## Frost und Winter
+---
 
-Bei Frost gießt der Adapter nicht. Kündigt sich nach milden Tagen Frost an, meldet er sich einmal, damit du Fass, Pumpe und Schläuche schützen kannst. Dafür braucht er die Tiefsttemperatur der Nacht oder das Wetter aus dem Internet.
+## Frost und Winterpause
 
-Die Winterpause beginnt bei Kälte, nach Datum oder nach beidem. Mit Datum endet sie nach dem letzten Tag von selbst, sobald es warm genug ist. Ohne Datum bekommst du im Frühjahr nur eine Erinnerung und beendest sie mit „Pause beenden“.
+Bei Frost gießt der Adapter nicht. Folgt auf milde Tage der erste Frost, schickt er dir eine Meldung, damit du Fass, Pumpe und Schläuche schützen kannst. Dafür braucht er die Tiefsttemperatur der Nacht, entweder von einem eigenen Datenpunkt oder aus dem Internet.
+
+Für die Winterpause gibt es zwei Möglichkeiten, die du auch kombinieren kannst:
+
+- **Nach Temperatur:** Die Pause beginnt, wenn es tagsüber kalt bleibt. Im Frühjahr erinnert dich der Adapter, und du beendest die Pause mit „Pause beenden“.
+- **Nach Datum:** Die Pause gilt vom ersten bis zum letzten Tag, den du einträgst. Danach endet sie von selbst, sobald es warm genug ist.
+
+---
 
 ## Meldungen
 
-Wähle die Instanz aus, zum Beispiel `telegram.0`, und schicke eine Testnachricht. Auf Wunsch kommt abends ein Tagesbericht.
+Wähle im Reiter „Meldungen“ den Adapter, der dir Nachrichten schicken soll, zum Beispiel `telegram.0`, und schicke eine Testnachricht. Auf Wunsch bekommst du abends einen Tagesbericht.
 
 Für Adapter, die nicht direkt unterstützt werden, trägst du den Befehl und eine eigene Nachricht als JSON ein:
 
@@ -160,16 +272,30 @@ Für Adapter, die nicht direkt unterstützt werden, trägst du den Befehl und ei
 { "area": "Balkon", "type": "{{type}}", "text": "{{text}}" }
 ```
 
+---
+
 ## Wenn etwas nicht klappt
 
-**Es wurde nicht gegossen.** Den Grund findest du in `zones.<Name>.lastResult`, zum Beispiel „übersprungen: Frost (-1,8 °C)“. Was in den nächsten 24 Stunden geplant ist, zeigt `status.preview`.
+### Es wurde nicht gegossen
 
-**Die Pumpe stoppt nach wenigen Sekunden.** Dann zieht sie weniger Strom, als bei „Pumpe läuft ab“ steht. Senke den Wert oder prüfe, ob sie trocken läuft.
+Den Grund findest du im Datenpunkt `zones.<Name>.lastResult`, zum Beispiel „übersprungen: Frost (-1,8 °C)“. Was in den nächsten 24 Stunden geplant ist, steht in `status.preview`.
 
-**Meldung „mögliches Leck“ oder „möglicherweise verstopft“.** Der Verbrauch passt nicht mehr zum gelernten Durchfluss. Hast du die Schläuche umgebaut, drücke `zones.<Name>.resetFlow`, dann lernt der Adapter neu.
+### Die Pumpe stoppt nach wenigen Sekunden
 
-**Der Füllstandssensor ist defekt.** Setze `barrel.ignoreSensor` auf `true`. Der Adapter berechnet dann den Verbrauch, bis der Sensor wieder geht.
+Dann misst die Steckdose weniger Watt, als du unter „Pumpe läuft ab“ eingetragen hast. Prüfe zuerst, ob die Pumpe trocken läuft. Läuft sie normal, trägst du einen niedrigeren Wert ein.
 
-**Das Nachfüllen ist gesperrt.** Das passiert, wenn der Füllstand nicht steigt, der Sensor schweigt oder die maximale Zeit erreicht ist. Prüfe Ventil und Schlauch, dann setze `barrel.refillLocked` auf `false`.
+### Meldung über ein Leck oder eine Verstopfung
 
-Findest du einen Fehler, schreib mir ein [Issue](https://github.com/backfisch88/ioBroker.citygardening/issues).
+Der gemessene Verbrauch passt nicht mehr zum gelernten Durchfluss. Kontrolliere Schläuche und Tropfer. Hast du absichtlich etwas umgebaut, drückst du `zones.<Name>.resetFlow`, und der Adapter lernt den Durchfluss neu.
+
+### Der Füllstandssensor ist defekt
+
+Setze den Datenpunkt `barrel.ignoreSensor` auf `true`. Der Adapter berechnet den Verbrauch dann, bis der Sensor wieder funktioniert.
+
+### Das Nachfüllen ist gesperrt
+
+Der Adapter sperrt das Nachfüllen, wenn der Füllstand nicht steigt, der Sensor keine Werte liefert oder die maximale Zeit erreicht ist. Prüfe Ventil und Schlauch und setze dann `barrel.refillLocked` auf `false`.
+
+---
+
+Fehler oder Wünsche kannst du gern als [Issue auf GitHub](https://github.com/backfisch88/ioBroker.citygardening/issues) melden.

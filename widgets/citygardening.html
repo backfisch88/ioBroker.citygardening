@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="widgets/citygardening/css/citygardening.css" />
+<script type="text/javascript" src="widgets/citygardening/js/citygardening.js"></script>
+
+<script
+    id="tplCitygardening"
+    type="text/ejs"
+    class="vis-tpl"
+    data-vis-prev='<div style="width:120px;padding:10px;border-radius:8px;background:#eef6fb;color:#12324a;font-family:sans-serif;text-align:center"><div style="font-size:26px">76 %</div><div style="font-size:12px">Citygardening</div></div>'
+    data-vis-attrs="oid;title;"
+    data-vis-attrs0="group.view;showZones[true]/checkbox;showControls[true]/checkbox;dark/checkbox;"
+    data-vis-set="citygardening"
+    data-vis-name="Citygardening"
+    data-vis-type="stateful"
+>
+    <div class="vis-widget citygardening-widget <%== this.data.attr('class') %>" style="width:320px;height:300px;" id="<%= this.data.attr('wid') %>">
+        <div class="vis-widget-body"></div>
+        <% vis.binds.citygardening.create(this.data.wid, this.data); %>
+    </div>
+</script>

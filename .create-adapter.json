@@ -1,0 +1,51 @@
+{
+    "cli": true,
+    "target": "directory",
+    "adapterName": "citygardening",
+    "title": "Citygardening",
+    "description": "Waters balcony and garden plants from a rain barrel with one or more pumps",
+    "keywords": [
+        "irrigation",
+        "watering",
+        "rain barrel",
+        "balcony",
+        "garden"
+    ],
+    "expert": "yes",
+    "features": [
+        "adapter"
+    ],
+    "adminFeatures": [],
+    "type": "garden",
+    "startMode": "daemon",
+    "connectionType": "local",
+    "dataSource": "push",
+    "connectionIndicator": "no",
+    "language": "JavaScript",
+    "nodeVersion": "22",
+    "adminUi": "json",
+    "tools": [
+        "ESLint",
+        "Prettier",
+        "type checking"
+    ],
+    "indentation": "Space (4)",
+    "quotes": "single",
+    "es6class": "yes",
+    "authorName": "Henrik Schönhofen",
+    "authorGithub": "backfisch88",
+    "authorEmail": "henrik.schoenhofen@icloud.com",
+    "gitRemoteProtocol": "HTTPS",
+    "gitCommit": "no",
+    "defaultBranch": "main",
+    "license": "MIT License",
+    "ci": [
+        "gh-actions"
+    ],
+    "dependabot": "yes",
+    "releaseScript": "yes",
+    "devServer": "no",
+    "creatorVersion": "4.3.0",
+    "replay": "./replay.json",
+    "eslintConfig": "official"
+}

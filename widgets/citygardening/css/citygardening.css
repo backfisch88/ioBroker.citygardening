@@ -1,0 +1,95 @@
+.citygardening-widget {
+    --cg-text: #12324a;
+    --cg-quiet: #5a7387;
+    --cg-card: #ffffff;
+    --cg-line: #dbe6ee;
+    --cg-water: #00a0ff;
+    --cg-stop: #c4392f;
+    box-sizing: border-box;
+    overflow: auto;
+    color: var(--cg-text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+}
+.citygardening-widget.cg-dark {
+    --cg-text: #eaf2f8;
+    --cg-quiet: #a3b6c5;
+    --cg-card: #1d2830;
+    --cg-line: #33434f;
+    --cg-stop: #ff8a80;
+}
+.citygardening-widget .vis-widget-body {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--cg-card);
+}
+.cg-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+.cg-barrel {
+    flex: none;
+    width: 56px;
+    height: 72px;
+}
+.cg-title {
+    font-weight: 600;
+}
+.cg-level {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+.cg-quiet {
+    color: var(--cg-quiet);
+    font-size: 13px;
+}
+.cg-status {
+    margin-top: 10px;
+}
+.cg-zones {
+    margin-top: 8px;
+}
+.cg-zone {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid var(--cg-line);
+}
+.cg-zone-text {
+    flex: 1;
+    min-width: 0;
+}
+.cg-zone-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cg-button {
+    flex: none;
+    min-width: 76px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--cg-line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cg-text);
+    font: inherit;
+    cursor: pointer;
+}
+.cg-button:hover {
+    border-color: var(--cg-water);
+}
+.cg-button:focus-visible {
+    outline: 2px solid var(--cg-water);
+    outline-offset: 2px;
+}
+.cg-button.cg-stop {
+    border-color: var(--cg-stop);
+    color: var(--cg-stop);
+}

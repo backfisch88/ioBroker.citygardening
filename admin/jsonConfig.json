@@ -1,0 +1,2093 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "barrelTab": {
+            "type": "panel",
+            "label": "Barrel",
+            "items": {
+                "_b0": {
+                    "type": "staticText",
+                    "text": "Citygardening waters from a rain barrel. Without a level sensor the adapter counts the consumption.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "levelType": {
+                    "type": "select",
+                    "label": "Level sensor",
+                    "help": "Ultrasonic sensor: choose \"Distance to the water\", then more fields appear",
+                    "options": [
+                        {
+                            "label": "None, calculate",
+                            "value": "none"
+                        },
+                        {
+                            "label": "Distance to the water (ultrasonic)",
+                            "value": "distance"
+                        },
+                        {
+                            "label": "Water height",
+                            "value": "height"
+                        },
+                        {
+                            "label": "Percent",
+                            "value": "percent"
+                        },
+                        {
+                            "label": "Liters",
+                            "value": "liters"
+                        }
+                    ],
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "levelState": {
+                    "type": "objectId",
+                    "label": "State of the sensor",
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "levelUnit": {
+                    "type": "select",
+                    "label": "Unit of the sensor",
+                    "options": [
+                        {
+                            "label": "mm",
+                            "value": "mm"
+                        },
+                        {
+                            "label": "cm",
+                            "value": "cm"
+                        },
+                        {
+                            "label": "m",
+                            "value": "m"
+                        }
+                    ],
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height'",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "capacity": {
+                    "type": "number",
+                    "label": "Usable capacity",
+                    "help": "Water the pump can really take out",
+                    "min": 0,
+                    "max": 100000,
+                    "hidden": "data.levelType === 'distance' || data.levelType === 'height'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "l"
+                },
+                "_hs": {
+                    "type": "header",
+                    "text": "Position of the sensor",
+                    "size": 4,
+                    "newLine": true,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "sensorToBottom": {
+                    "type": "number",
+                    "label": "Distance from sensor to bottom",
+                    "help": "Reading of the completely empty barrel",
+                    "min": 1,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "distanceFull": {
+                    "type": "number",
+                    "label": "Distance when full",
+                    "min": 0,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "distanceEmpty": {
+                    "type": "number",
+                    "label": "Distance when the pump draws air",
+                    "min": 0,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "heightFull": {
+                    "type": "number",
+                    "label": "Height when full",
+                    "min": 0,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "heightEmpty": {
+                    "type": "number",
+                    "label": "Height when the pump draws air",
+                    "min": 0,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "sensorOffset": {
+                    "type": "number",
+                    "label": "Correction",
+                    "help": "Added to the water height, e.g. for a float plate",
+                    "min": -100,
+                    "max": 100,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "_hf": {
+                    "type": "header",
+                    "text": "Shape of the barrel",
+                    "size": 4,
+                    "newLine": true,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "shape": {
+                    "type": "select",
+                    "label": "Shape",
+                    "options": [
+                        {
+                            "label": "Round",
+                            "value": "cylinder"
+                        },
+                        {
+                            "label": "Rectangular",
+                            "value": "box"
+                        },
+                        {
+                            "label": "Calibration table",
+                            "value": "table"
+                        }
+                    ],
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "diameterBottom": {
+                    "type": "number",
+                    "label": "Diameter at the bottom",
+                    "min": 1,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'cylinder'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "diameterTop": {
+                    "type": "number",
+                    "label": "Diameter at the top",
+                    "min": 1,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'cylinder'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "barrelHeight": {
+                    "type": "number",
+                    "label": "Height of the barrel",
+                    "min": 1,
+                    "max": 1000,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'cylinder'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "length": {
+                    "type": "number",
+                    "label": "Length",
+                    "min": 1,
+                    "max": 5000,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'box'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "width": {
+                    "type": "number",
+                    "label": "Width",
+                    "min": 1,
+                    "max": 5000,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'box'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "cm"
+                },
+                "_cal": {
+                    "type": "staticText",
+                    "text": "The table can be measured automatically: see the states under barrel.calibration.",
+                    "newLine": true,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'table'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "calibrationTable": {
+                    "type": "table",
+                    "useCardFor": [],
+                    "compact": true,
+                    "label": "Calibration table",
+                    "newLine": true,
+                    "hidden": "data.levelType !== 'distance' && data.levelType !== 'height' || data.shape !== 'table'",
+                    "items": [
+                        {
+                            "type": "number",
+                            "attr": "cm",
+                            "title": "Water height (cm)",
+                            "min": 0,
+                            "max": 1000,
+                            "width": "50%",
+                            "default": 0
+                        },
+                        {
+                            "type": "number",
+                            "attr": "l",
+                            "title": "Liters",
+                            "min": 0,
+                            "max": 100000,
+                            "width": "50%",
+                            "default": 0
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_hw": {
+                    "type": "header",
+                    "text": "Warnings",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "lowPercent": {
+                    "type": "number",
+                    "label": "Warn below",
+                    "min": 0,
+                    "max": 90,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "%"
+                },
+                "warnDays": {
+                    "type": "number",
+                    "label": "Warn if the water lasts less than",
+                    "min": 0,
+                    "max": 30,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "days"
+                },
+                "overflowPercent": {
+                    "type": "number",
+                    "label": "Overflow warning from",
+                    "min": 10,
+                    "max": 100,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "%"
+                },
+                "sensorTimeoutHours": {
+                    "type": "number",
+                    "label": "Warn if the sensor is silent for",
+                    "min": 0.1,
+                    "max": 720,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "h"
+                },
+                "_hm": {
+                    "type": "header",
+                    "text": "Measuring",
+                    "size": 4,
+                    "newLine": true,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "settleSeconds": {
+                    "type": "number",
+                    "label": "Waiting time after pumping",
+                    "help": "Until the water surface is calm",
+                    "min": 0,
+                    "max": 600,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "s"
+                },
+                "filterSize": {
+                    "type": "number",
+                    "label": "Values for the median",
+                    "min": 1,
+                    "max": 60,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "maxJump": {
+                    "type": "number",
+                    "label": "Largest jump",
+                    "help": "In cm, percent or liters, larger jumps must be confirmed",
+                    "min": 0.1,
+                    "max": 1000,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "fillContactState": {
+                    "type": "objectId",
+                    "label": "Filling contact (optional)",
+                    "help": "If set, the level only changes while this contact is open, e.g. the balcony door",
+                    "hidden": "data.levelType === 'none'",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_hrain": {
+                    "type": "header",
+                    "text": "Filling by rain",
+                    "size": 4,
+                    "newLine": true,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "rainFedEnabled": {
+                    "type": "checkbox",
+                    "label": "The barrel is filled by rain",
+                    "help": "The sensor is read permanently and averaged over at least 30 values. While it rains the level may only rise, the flow is not measured and there is no overflow warning",
+                    "hidden": "data.levelType === 'none'",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "rainingState": {
+                    "type": "objectId",
+                    "label": "State \"it is raining\" (optional)",
+                    "help": "Yes/no, e.g. of a rain sensor. The counter \"Measured rain\" or the weather from the internet works too",
+                    "hidden": "data.levelType === 'none' || !data.rainFedEnabled",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "rainFollowMinutes": {
+                    "type": "number",
+                    "label": "Run-on time after rain",
+                    "help": "The downpipe still drips for a while",
+                    "min": 0,
+                    "max": 600,
+                    "hidden": "data.levelType === 'none' || !data.rainFedEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "min"
+                },
+                "_hdiv": {
+                    "type": "header",
+                    "text": "Divide the water",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "divisionEnabled": {
+                    "type": "checkbox",
+                    "label": "Divide the water if it runs short",
+                    "help": "Waters a bit less in time instead of nothing at all later. Expected rain is included. Inactive with refill from the water supply.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "divisionDays": {
+                    "type": "number",
+                    "label": "The water has to last",
+                    "help": "During vacation until the return",
+                    "min": 1,
+                    "max": 30,
+                    "hidden": "!data.divisionEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "days"
+                },
+                "_hr": {
+                    "type": "header",
+                    "text": "Refill from the water supply",
+                    "size": 4,
+                    "newLine": true,
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "refillEnabled": {
+                    "type": "checkbox",
+                    "label": "Refill automatically",
+                    "help": "Only with a free outlet above the barrel. A separate leak protection is strongly recommended.",
+                    "hidden": "data.levelType === 'none'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "refillValveState": {
+                    "type": "objectId",
+                    "label": "Valve of the water supply",
+                    "hidden": "data.levelType === 'none' || !data.refillEnabled",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "refillStartPercent": {
+                    "type": "number",
+                    "label": "Refill below",
+                    "min": 0,
+                    "max": 95,
+                    "hidden": "data.levelType === 'none' || !data.refillEnabled",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "%"
+                },
+                "refillStopPercent": {
+                    "type": "number",
+                    "label": "Stop at",
+                    "min": 1,
+                    "max": 98,
+                    "hidden": "data.levelType === 'none' || !data.refillEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "%"
+                },
+                "refillMaxMinutes": {
+                    "type": "number",
+                    "label": "Maximum time",
+                    "min": 1,
+                    "max": 240,
+                    "hidden": "data.levelType === 'none' || !data.refillEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "min"
+                }
+            }
+        },
+        "pumpTab": {
+            "type": "panel",
+            "label": "Pumps",
+            "items": {
+                "_p0": {
+                    "type": "staticText",
+                    "text": "Every pump needs its own switch. A power reading protects the pump from running dry.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "pumps": {
+                    "type": "accordion",
+                    "titleAttr": "name",
+                    "clone": "name",
+                    "newLine": true,
+                    "label": "Pumps",
+                    "items": [
+                        {
+                            "attr": "name",
+                            "default": "",
+                            "validator": "!!data.name",
+                            "validatorErrorText": "Please enter a name",
+                            "type": "text",
+                            "label": "Name",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "switchState",
+                            "type": "objectId",
+                            "label": "Switch",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "powerState",
+                            "type": "objectId",
+                            "label": "Power in watts (optional)",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "minPower",
+                            "default": 3,
+                            "type": "number",
+                            "label": "Pump runs from",
+                            "min": 0.1,
+                            "max": 10000,
+                            "hidden": "!data.powerState",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "W"
+                        },
+                        {
+                            "attr": "flow",
+                            "default": 2000,
+                            "type": "number",
+                            "label": "Estimated flow",
+                            "help": "Only until the real flow was measured",
+                            "min": 1,
+                            "max": 100000,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "ml/min"
+                        },
+                        {
+                            "attr": "maxMinutes",
+                            "default": 5,
+                            "type": "number",
+                            "label": "Maximum runtime",
+                            "min": 0.1,
+                            "max": 240,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "min"
+                        },
+                        {
+                            "attr": "externalMode",
+                            "default": "zone",
+                            "type": "select",
+                            "label": "If switched on by hand",
+                            "options": [
+                                {
+                                    "label": "Stop after the calculated duration",
+                                    "value": "zone"
+                                },
+                                {
+                                    "label": "Stop after the maximum runtime",
+                                    "value": "max"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "anomalyEnabled": {
+                    "type": "checkbox",
+                    "label": "Warn about leaks and clogs",
+                    "help": "Compares the measured consumption with the learned flow",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "parallel": {
+                    "type": "checkbox",
+                    "label": "Different pumps may run at the same time",
+                    "help": "The flow cannot be measured then",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "zoneTab": {
+            "type": "panel",
+            "label": "Zones",
+            "items": {
+                "_z0": {
+                    "type": "staticText",
+                    "text": "A zone is everything that is watered together. One pump can water several zones with valves.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "zones": {
+                    "type": "accordion",
+                    "titleAttr": "name",
+                    "clone": "name",
+                    "newLine": true,
+                    "label": "Zones",
+                    "items": [
+                        {
+                            "attr": "enabled",
+                            "default": true,
+                            "type": "checkbox",
+                            "label": "Active",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "attr": "name",
+                            "default": "",
+                            "validator": "!!data.name",
+                            "validatorErrorText": "Please enter a name",
+                            "type": "text",
+                            "label": "Name",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "pump",
+                            "default": "",
+                            "type": "selectSendTo",
+                            "label": "Pump",
+                            "command": "getPumps",
+                            "jsonData": "{\"names\": ${JSON.stringify((globalData.pumps || []).map(e => e.name))}}",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "valveState",
+                            "type": "objectId",
+                            "label": "Valve (optional)",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "control",
+                            "default": "weather",
+                            "type": "select",
+                            "label": "Amount of water",
+                            "help": "By weather: always waters, longer or shorter. Combined: waters what has evaporated since the last run. Calculated: needs area and soil.",
+                            "options": [
+                                {
+                                    "label": "Duration by weather",
+                                    "value": "weather"
+                                },
+                                {
+                                    "label": "Combined: basic duration and evaporation",
+                                    "value": "combined"
+                                },
+                                {
+                                    "label": "Calculated soil moisture",
+                                    "value": "calculated"
+                                },
+                                {
+                                    "label": "Soil moisture sensor",
+                                    "value": "sensor"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "baseSeconds",
+                            "default": 120,
+                            "type": "number",
+                            "label": "Basic duration",
+                            "help": "For a normal summer day",
+                            "min": 5,
+                            "max": 14400,
+                            "newLine": true,
+                            "hidden": "data.control === 'calculated'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "s"
+                        },
+                        {
+                            "attr": "priority",
+                            "default": "normal",
+                            "type": "select",
+                            "label": "If water runs short",
+                            "help": "Only if the water is divided",
+                            "options": [
+                                {
+                                    "label": "Important, reduce last",
+                                    "value": "high"
+                                },
+                                {
+                                    "label": "Normal",
+                                    "value": "normal"
+                                },
+                                {
+                                    "label": "Less important, reduce first",
+                                    "value": "low"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "growth",
+                            "default": "none",
+                            "type": "select",
+                            "label": "Demand over the season",
+                            "help": "Young plants need less. The basic duration is meant for fully grown plants",
+                            "options": [
+                                {
+                                    "label": "Always the same",
+                                    "value": "none"
+                                },
+                                {
+                                    "label": "Tomatoes, cucumbers, peppers",
+                                    "value": "vegetables"
+                                },
+                                {
+                                    "label": "Balcony flowers",
+                                    "value": "flowers"
+                                },
+                                {
+                                    "label": "Herbs, perennials",
+                                    "value": "herbs"
+                                }
+                            ],
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "plantedOn",
+                            "default": "15.05.",
+                            "type": "text",
+                            "label": "Planted on (DD.MM.)",
+                            "help": "Herbs and perennials: start of growth in spring",
+                            "hidden": "!data.growth || data.growth === 'none'",
+                            "validator": "!data.growth || data.growth === 'none' || (/^\\d{1,2}\\.\\d{1,2}\\.?$/.test(data.plantedOn) && parseInt(data.plantedOn.split('.')[1]) <= 12)",
+                            "validatorErrorText": "Please enter a day like 01.11.",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "moistureState",
+                            "type": "objectId",
+                            "label": "Soil moisture sensor",
+                            "help": "In percent, or true for wet",
+                            "hidden": "data.control !== 'sensor'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "moistureInvert",
+                            "default": false,
+                            "type": "checkbox",
+                            "label": "Invert sensor",
+                            "hidden": "data.control !== 'sensor'",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "moistureStart",
+                            "default": 50,
+                            "type": "number",
+                            "label": "Water below",
+                            "min": 1,
+                            "max": 99,
+                            "hidden": "data.control !== 'calculated' && data.control !== 'sensor'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "%"
+                        },
+                        {
+                            "attr": "moistureTarget",
+                            "default": 90,
+                            "type": "number",
+                            "label": "Water up to",
+                            "min": 2,
+                            "max": 100,
+                            "hidden": "data.control !== 'calculated'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "%"
+                        },
+                        {
+                            "attr": "area",
+                            "default": 1,
+                            "type": "number",
+                            "label": "Area",
+                            "min": 0.01,
+                            "max": 10000,
+                            "hidden": "data.control !== 'calculated'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "m²"
+                        },
+                        {
+                            "attr": "soilStorage",
+                            "default": 20,
+                            "type": "number",
+                            "label": "Water the soil can store",
+                            "help": "About 1 l/m² per cm of soil depth",
+                            "min": 1,
+                            "max": 500,
+                            "hidden": "data.control !== 'calculated'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "l/m²"
+                        },
+                        {
+                            "attr": "plantFactor",
+                            "default": 1,
+                            "step": 0.1,
+                            "type": "number",
+                            "label": "Water demand of the plants",
+                            "help": "1 is normal, more for tomatoes, less for herbs",
+                            "min": 0.1,
+                            "max": 3,
+                            "hidden": "data.control !== 'calculated'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "sunDirection",
+                            "default": "all",
+                            "type": "select",
+                            "label": "Faces",
+                            "help": "Direction in which the balcony looks",
+                            "options": [
+                                {
+                                    "label": "Open to all sides",
+                                    "value": "all"
+                                },
+                                {
+                                    "label": "North",
+                                    "value": "n"
+                                },
+                                {
+                                    "label": "Northeast",
+                                    "value": "ne"
+                                },
+                                {
+                                    "label": "East",
+                                    "value": "e"
+                                },
+                                {
+                                    "label": "Southeast",
+                                    "value": "se"
+                                },
+                                {
+                                    "label": "South",
+                                    "value": "s"
+                                },
+                                {
+                                    "label": "Southwest",
+                                    "value": "sw"
+                                },
+                                {
+                                    "label": "West",
+                                    "value": "w"
+                                },
+                                {
+                                    "label": "Northwest",
+                                    "value": "nw"
+                                },
+                                {
+                                    "label": "Own angles",
+                                    "value": "custom"
+                                }
+                            ],
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined')",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "sunFrom",
+                            "default": 90,
+                            "type": "number",
+                            "label": "Sun from",
+                            "help": "Compass direction, 90 is east",
+                            "min": 0,
+                            "max": 360,
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined') || data.sunDirection !== 'custom'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "°"
+                        },
+                        {
+                            "attr": "sunTo",
+                            "default": 270,
+                            "type": "number",
+                            "label": "Sun to",
+                            "help": "180 is south, 270 is west",
+                            "min": 0,
+                            "max": 360,
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined') || data.sunDirection !== 'custom'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "°"
+                        },
+                        {
+                            "attr": "sunMinAltitude",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Sun only above a height of",
+                            "help": "Trees or houses opposite, 0 for a free view",
+                            "min": 0,
+                            "max": 90,
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined') || !data.sunDirection || data.sunDirection === 'all'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "°"
+                        },
+                        {
+                            "attr": "sunMaxAltitude",
+                            "default": 90,
+                            "type": "number",
+                            "label": "Roof starts at a height of",
+                            "help": "Roof or balcony above, 90 without a roof",
+                            "min": 0,
+                            "max": 90,
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined') || !data.sunDirection || data.sunDirection === 'all'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "°"
+                        },
+                        {
+                            "attr": "roofLight",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Light that passes the roof",
+                            "help": "0 for a solid roof, about 75 for clear plastic",
+                            "min": 0,
+                            "max": 100,
+                            "hidden": "(data.control !== 'calculated' && data.control !== 'combined') || !data.sunDirection || data.sunDirection === 'all' || data.sunMaxAltitude === undefined || data.sunMaxAltitude >= 90",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "%"
+                        },
+                        {
+                            "attr": "rainExposed",
+                            "default": false,
+                            "type": "checkbox",
+                            "label": "Gets rain",
+                            "help": "Off for roofed balconies",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "cycleRun",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Interval: water for",
+                            "help": "0 for no interval",
+                            "min": 0,
+                            "max": 14400,
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "s"
+                        },
+                        {
+                            "attr": "cyclePause",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Interval: pause",
+                            "min": 0,
+                            "max": 240,
+                            "hidden": "!data.cycleRun",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "min"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "autoBaseEnabled": {
+                    "type": "checkbox",
+                    "label": "Adjust the basic duration automatically",
+                    "help": "At most 5 % per week if the consumption changes clearly",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "scheduleTab": {
+            "type": "panel",
+            "label": "Start times",
+            "items": {
+                "_s0": {
+                    "type": "staticText",
+                    "text": "Without a start time nothing is watered automatically.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "schedule": {
+                    "type": "accordion",
+                    "titleAttr": "name",
+                    "clone": "name",
+                    "newLine": true,
+                    "label": "Start times",
+                    "items": [
+                        {
+                            "attr": "enabled",
+                            "default": true,
+                            "type": "checkbox",
+                            "label": "Active",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "attr": "name",
+                            "default": "",
+                            "validator": "!!data.name",
+                            "validatorErrorText": "Please enter a name",
+                            "type": "text",
+                            "label": "Name",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "zone",
+                            "default": "*",
+                            "type": "selectSendTo",
+                            "label": "Zone (* for all)",
+                            "command": "getZones",
+                            "jsonData": "{\"names\": ${JSON.stringify((globalData.zones || []).map(e => e.name))}}",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "type",
+                            "default": "time",
+                            "type": "select",
+                            "label": "Start",
+                            "options": [
+                                {
+                                    "label": "Fixed time",
+                                    "value": "time"
+                                },
+                                {
+                                    "label": "Sunrise",
+                                    "value": "sunrise"
+                                },
+                                {
+                                    "label": "Sunset",
+                                    "value": "sunset"
+                                }
+                            ],
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "time",
+                            "default": "07:00",
+                            "type": "text",
+                            "label": "Time (HH:mm)",
+                            "hidden": "data.type !== 'time'",
+                            "validator": "data.type !== 'time' || /^([01]?\\d|2[0-3]):[0-5]\\d$/.test(data.time)",
+                            "validatorErrorText": "Please enter a time like 07:00",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "offset",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Shift",
+                            "help": "Negative for earlier",
+                            "min": -720,
+                            "max": 720,
+                            "hidden": "data.type === 'time'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "min"
+                        },
+                        {
+                            "attr": "notBefore",
+                            "default": "",
+                            "type": "text",
+                            "label": "Not before (HH:mm)",
+                            "hidden": "data.type === 'time'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "notAfter",
+                            "default": "",
+                            "type": "text",
+                            "label": "Not after (HH:mm)",
+                            "hidden": "data.type === 'time'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "days",
+                            "default": [],
+                            "type": "select",
+                            "label": "Days (empty for every day)",
+                            "options": [
+                                {
+                                    "label": "Monday",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "Tuesday",
+                                    "value": "2"
+                                },
+                                {
+                                    "label": "Wednesday",
+                                    "value": "3"
+                                },
+                                {
+                                    "label": "Thursday",
+                                    "value": "4"
+                                },
+                                {
+                                    "label": "Friday",
+                                    "value": "5"
+                                },
+                                {
+                                    "label": "Saturday",
+                                    "value": "6"
+                                },
+                                {
+                                    "label": "Sunday",
+                                    "value": "7"
+                                },
+                                {
+                                    "label": "Public holiday",
+                                    "value": "holiday"
+                                }
+                            ],
+                            "multiple": true,
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "everyDays",
+                            "default": 1,
+                            "type": "number",
+                            "label": "Every x days",
+                            "min": 1,
+                            "max": 60,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "minTemperature",
+                            "default": "",
+                            "type": "text",
+                            "label": "Only from a maximum of (°C)",
+                            "help": "Empty for always",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "factor",
+                            "default": 1,
+                            "step": 0.05,
+                            "type": "number",
+                            "label": "Factor for the duration",
+                            "help": "Combined: only the sum per day counts. Not for calculated soil moisture",
+                            "min": 0.1,
+                            "max": 5,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "fixedSeconds",
+                            "default": 0,
+                            "type": "number",
+                            "label": "Fixed duration",
+                            "help": "0 for the calculated duration",
+                            "min": 0,
+                            "max": 14400,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3,
+                            "unit": "s"
+                        },
+                        {
+                            "attr": "once",
+                            "default": false,
+                            "type": "checkbox",
+                            "label": "Only once",
+                            "help": "Switches itself off after the next start time",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "holidayState": {
+                    "type": "objectId",
+                    "label": "State for public holidays (optional)",
+                    "help": "True if today is a public holiday",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "weatherTab": {
+            "type": "panel",
+            "label": "Weather",
+            "items": {
+                "_w0": {
+                    "type": "staticText",
+                    "text": "All values are optional. The more are available, the better the amount of water fits.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "onlineWeatherEnabled": {
+                    "type": "checkbox",
+                    "label": "Load missing values from the internet",
+                    "help": "From Open-Meteo, without registration, free for private use. Own states come first. The rounded location is transmitted.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "temperatureState": {
+                    "type": "objectId",
+                    "label": "Current temperature",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "temperatureMaxState": {
+                    "type": "objectId",
+                    "label": "Maximum temperature today",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "temperatureMaxTomorrowState": {
+                    "type": "objectId",
+                    "label": "Maximum temperature tomorrow",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "temperatureMinState": {
+                    "type": "objectId",
+                    "label": "Minimum temperature of the night",
+                    "help": "For the frost protection",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "humidityState": {
+                    "type": "objectId",
+                    "label": "Humidity",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "humidityTomorrowState": {
+                    "type": "objectId",
+                    "label": "Humidity tomorrow",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "windState": {
+                    "type": "objectId",
+                    "label": "Wind speed",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "windUnit": {
+                    "type": "select",
+                    "label": "Unit of the wind",
+                    "options": [
+                        {
+                            "label": "m/s",
+                            "value": "ms"
+                        },
+                        {
+                            "label": "km/h",
+                            "value": "kmh"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "brightnessState": {
+                    "type": "objectId",
+                    "label": "Brightness",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "brightnessUnit": {
+                    "type": "select",
+                    "label": "Unit of the brightness",
+                    "options": [
+                        {
+                            "label": "Lux",
+                            "value": "lux"
+                        },
+                        {
+                            "label": "W/m²",
+                            "value": "watt"
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "rainTodayState": {
+                    "type": "objectId",
+                    "label": "Expected rain today (mm)",
+                    "help": "For skipping zones that get rain",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "rainTomorrowState": {
+                    "type": "objectId",
+                    "label": "Expected rain tomorrow (mm)",
+                    "help": "For the forecast of the barrel",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "rainThreshold": {
+                    "type": "number",
+                    "label": "Skip from",
+                    "min": 0.1,
+                    "max": 500,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "mm"
+                },
+                "rainCounterState": {
+                    "type": "objectId",
+                    "label": "Measured rain (mm)",
+                    "help": "Counter of a rain gauge. Also for learning how much water the rain brings",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "heatBoostEnabled": {
+                    "type": "checkbox",
+                    "label": "Water 25 % longer from 35 °C",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "_hf": {
+                    "type": "header",
+                    "text": "Frost protection",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "frostEnabled": {
+                    "type": "checkbox",
+                    "label": "No watering in the frost",
+                    "help": "Also sends a message before the first frost",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "frostTemperature": {
+                    "type": "number",
+                    "label": "Frost protection from",
+                    "min": -10,
+                    "max": 10,
+                    "hidden": "!data.frostEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "°C"
+                },
+                "_hw2": {
+                    "type": "header",
+                    "text": "Winter break",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "seasonEnabled": {
+                    "type": "checkbox",
+                    "label": "Winter break on cold days",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "winterTemperature": {
+                    "type": "number",
+                    "label": "Pause below a maximum of",
+                    "min": -20,
+                    "max": 25,
+                    "hidden": "!data.seasonEnabled",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "°C"
+                },
+                "springTemperature": {
+                    "type": "number",
+                    "label": "Reminder in spring from",
+                    "min": -20,
+                    "max": 30,
+                    "hidden": "!data.seasonEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "°C"
+                },
+                "winterDateEnabled": {
+                    "type": "checkbox",
+                    "label": "Winter break by date",
+                    "help": "Can be combined with the temperature. Ends on its own after the last day, as soon as it is warm enough.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "winterFrom": {
+                    "type": "text",
+                    "label": "First day (DD.MM.)",
+                    "hidden": "!data.winterDateEnabled",
+                    "newLine": true,
+                    "validator": "!data.winterDateEnabled || (/^\\d{1,2}\\.\\d{1,2}\\.?$/.test(data.winterFrom) && parseInt(data.winterFrom.split('.')[1]) <= 12)",
+                    "validatorErrorText": "Please enter a day like 01.11.",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "winterTo": {
+                    "type": "text",
+                    "label": "Last day (DD.MM.)",
+                    "hidden": "!data.winterDateEnabled",
+                    "validator": "!data.winterDateEnabled || (/^\\d{1,2}\\.\\d{1,2}\\.?$/.test(data.winterTo) && parseInt(data.winterTo.split('.')[1]) <= 12)",
+                    "validatorErrorText": "Please enter a day like 01.11.",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_hl": {
+                    "type": "header",
+                    "text": "Location for sunrise and sunset",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "useSystemLocation": {
+                    "type": "checkbox",
+                    "label": "Use the location of the system",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "latitude": {
+                    "type": "text",
+                    "label": "Latitude",
+                    "hidden": "data.useSystemLocation",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "longitude": {
+                    "type": "text",
+                    "label": "Longitude",
+                    "hidden": "data.useSystemLocation",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                }
+            }
+        },
+        "notificationTab": {
+            "type": "panel",
+            "label": "Messages",
+            "items": {
+                "_n0": {
+                    "type": "staticText",
+                    "text": "The latest message is always available in the state status.lastMessage.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "notifications": {
+                    "type": "accordion",
+                    "titleAttr": "instance",
+                    "newLine": true,
+                    "label": "Receivers",
+                    "items": [
+                        {
+                            "attr": "enabled",
+                            "default": true,
+                            "type": "checkbox",
+                            "label": "Active",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "attr": "instance",
+                            "default": "",
+                            "type": "instance",
+                            "label": "Instance",
+                            "help": "e.g. telegram, pushover, email, whatsapp-cmb, signal-cmb",
+                            "adapter": "",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "attr": "recipient",
+                            "default": "",
+                            "type": "text",
+                            "label": "Recipient (optional)",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "level",
+                            "default": "all",
+                            "type": "select",
+                            "label": "Messages",
+                            "options": [
+                                {
+                                    "label": "All",
+                                    "value": "all"
+                                },
+                                {
+                                    "label": "Only warnings",
+                                    "value": "warn"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "command",
+                            "default": "send",
+                            "type": "text",
+                            "label": "Command",
+                            "help": "For other adapters",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "attr": "template",
+                            "default": "",
+                            "type": "text",
+                            "label": "Own message as JSON (optional)",
+                            "help": "Placeholders: {{text}}, {{title}}, {{type}} (info or warn), {{recipient}}",
+                            "noTranslation": false,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        }
+                    ],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_test": {
+                    "type": "sendTo",
+                    "label": "Send test message",
+                    "command": "testNotification",
+                    "newLine": true,
+                    "variant": "outlined",
+                    "result": {
+                        "sent": "Sent"
+                    },
+                    "error": {
+                        "noNotification": "Please add a receiver and save first"
+                    },
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_hd": {
+                    "type": "header",
+                    "text": "Daily report",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "reportEnabled": {
+                    "type": "checkbox",
+                    "label": "Send daily report",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "reportTime": {
+                    "type": "text",
+                    "label": "Time (HH:mm)",
+                    "hidden": "!data.reportEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_hv": {
+                    "type": "header",
+                    "text": "Vacation",
+                    "size": 4,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "vacationPercent": {
+                    "type": "number",
+                    "label": "Amount of water during vacation",
+                    "help": "Less than 100 % makes the water last longer",
+                    "min": 10,
+                    "max": 100,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3,
+                    "unit": "%"
+                }
+            }
+        },
+        "deviceTab": {
+            "type": "panel",
+            "label": "Devices",
+            "items": {
+                "_devices": {
+                    "type": "deviceManager",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        }
+    }
+}

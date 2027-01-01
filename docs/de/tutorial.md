@@ -116,7 +116,7 @@ Für die meisten Balkone passt „Kombiniert“ gut, weil du dafür keinen zusä
 
 ### Grunddauer
 
-Die Grunddauer ist die Zeit, die die Pumpe an einem normalen Sommertag laufen soll, damit ausgewachsene Pflanzen genug Wasser bekommen. Hast du bisher mit einer festen Zeit gegossen, übernimm diese. Sonst beginne mit einer kurzen Zeit und prüfe nach ein paar Tagen mit dem Finger, ob die Erde noch feucht ist.
+Die Grunddauer gilt pro Startzeit: So lange soll die Pumpe bei einem Start an einem normalen Sommertag laufen, damit ausgewachsene Pflanzen genug Wasser bekommen. Legst du zwei Startzeiten am Tag an, läuft sie an so einem Tag zweimal so lange. Hast du bisher mit einer festen Zeit gegossen, übernimm diese. Sonst beginne mit einer kurzen Zeit und prüfe nach ein paar Tagen mit dem Finger, ob die Erde noch feucht ist.
 
 Bei „Kombiniert“ zeigt der Datenpunkt `zones.<Name>.demand`, wie viel Wasser der Zone gerade fehlt. 100 % entspricht dem Bedarf eines normalen Sommertags.
 
@@ -128,10 +128,14 @@ Der Adapter kürzt die Wassermenge dann automatisch. Tomaten, Gurken und Paprika
 
 ### Berechnete Bodenfeuchte
 
-Bei dieser Einstellung schätzt der Adapter, wie feucht die Erde ist, ohne dass ein Sensor darin steckt. Er rechnet mit ein, was verdunstet, was es geregnet hat und was er gegossen hat. Dafür braucht er zwei Angaben:
+Bei dieser Einstellung schätzt der Adapter, wie feucht die Erde ist, ohne dass ein Sensor darin steckt. Er rechnet mit ein, was verdunstet, was es geregnet hat und was er gegossen hat. Gegossen wird zur Startzeit nur, wenn die berechnete Feuchte unter 50 % liegt, und dann so viel, bis 90 % erreicht sind. Beide Werte kannst du ändern.
+
+Dafür braucht er zwei Angaben, die du bei „Kombiniert“ nicht brauchst:
 
 - **Fläche:** die Oberfläche der Erde in allen Töpfen und Kästen der Zone, in Quadratmetern.
 - **Wasserspeicher des Bodens:** wie viel Wasser die Erde halten kann. Als Faustregel gilt 1 l/m² je Zentimeter Erdtiefe. Ein 20 cm tiefer Kasten speichert also etwa 20 l/m².
+
+Ein Beispiel mit fünf runden Töpfen, je 30 cm im Durchmesser und mit 25 cm Erde: Jeder Topf hat etwa 0,07 m², zusammen sind das 0,35 m². Der Speicher ist 25 l/m². Um von 50 auf 90 % zu kommen, gießt der Adapter 3,5 Liter. Wie lange die Pumpe dafür läuft, rechnet er aus ihrer Wassermenge, deshalb sollte diese stimmen.
 
 Genauer wird die Schätzung, wenn du im Reiter „Wetter“ auch Wind und Helligkeit einträgst. Der Helligkeitssensor sollte dafür frei unter dem Himmel messen und nicht im Schatten des Balkons.
 
@@ -146,13 +150,31 @@ Mit zwei Winkeln beschreibst du, wann etwas die Sonne verdeckt. Beide geben an, 
 - **Sonne erst ab einer Höhe von:** Steht die Sonne tiefer, liegt die Zone im Schatten von Häusern oder Bäumen gegenüber. Bei freier Sicht trägst du 0 ein.
 - **Dach beginnt bei einer Höhe von:** Steht die Sonne höher, ist sie hinter dem Dach oder dem Balkon darüber verschwunden. Ohne Dach trägst du 90 ein.
 
-Den Winkel zum Dach bestimmst du mit einem Zollstock. Miss von den Pflanzen aus, wie hoch die Dachkante über ihnen liegt und wie weit sie waagerecht entfernt ist:
+### Den Winkel zum Dach messen
 
-| Lage der Dachkante | Winkel |
+Im Reiter „Zonen“ steht unter der Liste ein kleiner Rechner. Trag dort beide Maße in Zentimetern ein und übernimm den angezeigten Winkel bei der Zone unter „Dach beginnt bei einer Höhe von“. Von Hand geht es so:
+
+1. Miss, wie viel höher die vordere Dachkante liegt als die Pflanzen. Es zählt der Höhenunterschied zwischen beiden, nicht die Höhe über dem Boden.
+2. Miss, wie weit die Dachkante waagerecht von den Pflanzen entfernt ist, also bis zu der Stelle senkrecht unter der Kante.
+3. Teile die Höhe durch den Abstand und lies den Winkel ab.
+
+| Höhe ÷ Abstand | Winkel |
 | --- | --- |
-| Halb so hoch wie weit entfernt | 27° |
-| Genauso hoch wie weit entfernt | 45° |
-| Doppelt so hoch wie weit entfernt | 63° |
+| 0,25 | 14° |
+| 0,5 | 27° |
+| 0,75 | 37° |
+| 1 | 45° |
+| 1,5 | 56° |
+| 2 | 63° |
+| 3 | 72° |
+
+Ein Beispiel: Die Pflanzen stehen in 40 cm Höhe und die Dachkante in 2,40 m, sie liegt also 2 m höher. Waagerecht ist sie 1,50 m entfernt. 2 ÷ 1,5 ergibt 1,3, das sind etwa 53°. Auf ein paar Grad kommt es nicht an.
+
+<p align="center"><img src="../images/roofDe.png" width="600" alt="Winkel zur Dachkante, von den Pflanzen aus gemessen"><br><sub>Die Dachkante liegt 1 m höher als die Pflanzen und ist 2 m entfernt: 27°.</sub></p>
+
+Du kannst auch mit der Handykante von den Pflanzen zur Dachkante peilen und den Winkel in einer Wasserwaagen-App ablesen.
+
+Den Winkel für Häuser, Bäume oder die Brüstung gegenüber misst du genauso: Höhe über den Pflanzen geteilt durch den Abstand.
 
 Ist das Dach lichtdurchlässig, trägst du außerdem ein, wie viel Licht durchkommt. Bei klarem Kunststoff sind das etwa 75 %, bei trübem weniger, bei einem festen Dach 0.
 

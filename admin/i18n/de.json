@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Unter 100 % reicht das Wasser länger",
     "Barrel": "Fass",
     "Weather": "Wetter",
-    "Devices": "Geräte"
+    "Devices": "Geräte",
+    "Calculator for the roof angle": "Rechner für den Dachwinkel",
+    "Roof edge above the plants": "Dachkante über den Pflanzen",
+    "Horizontal distance to the roof edge": "Waagerechter Abstand zur Dachkante",
+    "Measured to the spot below the edge": "Bis zu der Stelle senkrecht unter der Kante",
+    "Roof angle": "Dachwinkel",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Bei der Zone unter „Dach beginnt bei einer Höhe von“ eintragen"
 }

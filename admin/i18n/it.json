@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Con meno del 100 % l'acqua dura più a lungo",
     "Barrel": "Barile",
     "Weather": "Meteo",
-    "Devices": "Dispositivi"
+    "Devices": "Dispositivi",
+    "Calculator for the roof angle": "Calcolatore dell'angolo del tetto",
+    "Roof edge above the plants": "Bordo del tetto sopra le piante",
+    "Horizontal distance to the roof edge": "Distanza orizzontale dal bordo del tetto",
+    "Measured to the spot below the edge": "Misurata fino al punto sotto il bordo",
+    "Roof angle": "Angolo del tetto",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Inseriscilo nella zona in «Il tetto inizia a un’altezza di»"
 }

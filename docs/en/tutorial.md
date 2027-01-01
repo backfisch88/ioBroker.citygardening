@@ -116,7 +116,7 @@ For every zone you choose what the amount of water depends on:
 
 ### Basic duration
 
-The basic duration is the time the pump should run on a normal summer day so that fully grown plants get enough water. If you have been watering with a fixed time so far, use that one. Otherwise start with a short time and check with a finger after a few days whether the soil is still moist.
+The basic duration applies per start time: this is how long the pump should run at one start on a normal summer day so that fully grown plants get enough water. With two start times a day it runs twice as long on such a day. If you have been watering with a fixed time so far, use that one. Otherwise start with a short time and check with a finger after a few days whether the soil is still moist.
 
 With "Combined", the state `zones.<name>.demand` shows how much water the zone is missing right now. 100 % is the demand of a normal summer day.
 
@@ -128,10 +128,14 @@ The adapter then reduces the amount of water automatically. Tomatoes, cucumbers 
 
 ### Calculated soil moisture
 
-With this setting the adapter estimates how moist the soil is without a sensor in it. It takes into account what evaporates, how much it has rained and what it has watered. It needs two values:
+With this setting the adapter estimates how moist the soil is without a sensor in it. It takes into account what evaporates, how much it has rained and what it has watered. At a start time it only waters if the calculated moisture is below 50 %, and then as much as it takes to reach 90 %. You can change both values.
+
+It needs two values, which "Combined" does not:
 
 - **Area:** the surface of the soil in all pots and boxes of the zone, in square meters.
 - **Water the soil can store:** about 1 l/m² per centimeter of soil depth. A box 20 cm deep stores about 20 l/m².
+
+An example with five round pots, each 30 cm across and with 25 cm of soil: every pot has about 0.07 m², together 0.35 m². The soil stores 25 l/m². To get from 50 to 90 % the adapter waters 3.5 liters. It works out the pump's running time from its flow rate, so that value should be right.
 
 The estimate gets better if you also enter wind and brightness in the tab "Weather". The brightness sensor should measure under the open sky and not in the shade of the balcony.
 
@@ -146,13 +150,31 @@ Two angles describe when something hides the sun. Both say how high the sun stan
 - **Sun only above a height of:** if the sun is lower, the zone is in the shade of houses or trees opposite. With a free view enter 0.
 - **Roof starts at a height of:** if the sun is higher, it has disappeared behind the roof or the balcony above. Without a roof enter 90.
 
-You find the angle of the roof with a folding rule. From the plants, measure how far the edge of the roof is above them and how far away it is horizontally:
+### Measuring the angle to the roof
 
-| Position of the edge | Angle |
+There is a small calculator below the list in the tab "Zones". Enter both measurements in centimeters there and copy the angle it shows to the zone, into "Roof starts at a height of". By hand it works like this:
+
+1. Measure how much higher the front edge of the roof is than the plants. It is the difference between the two that counts, not the height above the floor.
+2. Measure how far the edge is from the plants horizontally, that is to the spot straight below it.
+3. Divide the height by the distance and look up the angle.
+
+| Height ÷ distance | Angle |
 | --- | --- |
-| Half as high as it is far away | 27° |
-| As high as it is far away | 45° |
-| Twice as high as it is far away | 63° |
+| 0.25 | 14° |
+| 0.5 | 27° |
+| 0.75 | 37° |
+| 1 | 45° |
+| 1.5 | 56° |
+| 2 | 63° |
+| 3 | 72° |
+
+An example: the plants stand 40 cm high and the edge of the roof 2.40 m, so it is 2 m higher. Horizontally it is 1.50 m away. 2 ÷ 1.5 is 1.3, which is about 53°. A few degrees either way do not matter.
+
+<p align="center"><img src="../images/roofEn.png" width="600" alt="Angle to the edge of the roof, seen from the plants"><br><sub>The edge is 1 m higher than the plants and 2 m away: 27°.</sub></p>
+
+You can also sight along the edge of your phone from the plants to the edge of the roof and read the angle in a level app.
+
+You measure the angle for houses, trees or the balustrade opposite in the same way: height above the plants divided by distance.
 
 If the roof is translucent, also enter how much light passes it: about 75 % for clear plastic, less if it is cloudy, 0 for a solid roof.
 

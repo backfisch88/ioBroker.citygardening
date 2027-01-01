@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Less than 100 % makes the water last longer",
     "Barrel": "Barrel",
     "Weather": "Weather",
-    "Devices": "Devices"
+    "Devices": "Devices",
+    "Calculator for the roof angle": "Calculator for the roof angle",
+    "Roof edge above the plants": "Roof edge above the plants",
+    "Horizontal distance to the roof edge": "Horizontal distance to the roof edge",
+    "Measured to the spot below the edge": "Measured to the spot below the edge",
+    "Roof angle": "Roof angle",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Enter it at the zone under \"Roof starts at a height of\""
 }

@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "低于 100 % 时水可维持更久",
     "Barrel": "水桶",
     "Weather": "天气",
-    "Devices": "设备"
+    "Devices": "设备",
+    "Calculator for the roof angle": "屋顶角度计算器",
+    "Roof edge above the plants": "屋檐高出植物",
+    "Horizontal distance to the roof edge": "到屋檐的水平距离",
+    "Measured to the spot below the edge": "测量到屋檐正下方",
+    "Roof angle": "屋顶角度",
+    "Enter it at the zone under \"Roof starts at a height of\"": "填入区域的“屋顶起始高度角”"
 }

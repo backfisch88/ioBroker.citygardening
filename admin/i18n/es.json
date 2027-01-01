@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Con menos del 100 % el agua dura más",
     "Barrel": "Barril",
     "Weather": "Tiempo",
-    "Devices": "Dispositivos"
+    "Devices": "Dispositivos",
+    "Calculator for the roof angle": "Calculadora del ángulo del tejado",
+    "Roof edge above the plants": "Borde del tejado sobre las plantas",
+    "Horizontal distance to the roof edge": "Distancia horizontal al borde del tejado",
+    "Measured to the spot below the edge": "Medida hasta el punto bajo el borde",
+    "Roof angle": "Ángulo del tejado",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Introdúcelo en la zona en «El tejado empieza a una altura de»"
 }

@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Moins de 100 % fait durer l'eau plus longtemps",
     "Barrel": "Tonneau",
     "Weather": "Météo",
-    "Devices": "Appareils"
+    "Devices": "Appareils",
+    "Calculator for the roof angle": "Calculatrice de l'angle du toit",
+    "Roof edge above the plants": "Bord du toit au-dessus des plantes",
+    "Horizontal distance to the roof edge": "Distance horizontale jusqu'au bord du toit",
+    "Measured to the spot below the edge": "Mesurée jusqu’au point sous le bord",
+    "Roof angle": "Angle du toit",
+    "Enter it at the zone under \"Roof starts at a height of\"": "À saisir dans la zone sous « Le toit commence à une hauteur de »"
 }

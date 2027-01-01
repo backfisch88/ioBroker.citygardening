@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "За значення нижче 100 % води вистачить довше",
     "Barrel": "Бочка",
     "Weather": "Погода",
-    "Devices": "Пристрої"
+    "Devices": "Пристрої",
+    "Calculator for the roof angle": "Калькулятор кута даху",
+    "Roof edge above the plants": "Край даху над рослинами",
+    "Horizontal distance to the roof edge": "Відстань до краю даху по горизонталі",
+    "Measured to the spot below the edge": "До точки під краєм",
+    "Roof angle": "Кут даху",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Введіть у зоні в полі «Дах починається на висоті»"
 }

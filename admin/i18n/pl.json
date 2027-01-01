@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "Poniżej 100 % wody wystarczy na dłużej",
     "Barrel": "Beczka",
     "Weather": "Pogoda",
-    "Devices": "Urządzenia"
+    "Devices": "Urządzenia",
+    "Calculator for the roof angle": "Kalkulator kąta dachu",
+    "Roof edge above the plants": "Krawędź dachu nad roślinami",
+    "Horizontal distance to the roof edge": "Odległość pozioma do krawędzi dachu",
+    "Measured to the spot below the edge": "Mierzona do punktu pod krawędzią",
+    "Roof angle": "Kąt dachu",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Wpisz w strefie w polu „Dach zaczyna się na wysokości”"
 }

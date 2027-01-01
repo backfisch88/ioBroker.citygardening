@@ -155,6 +155,10 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (backfisch88) New: calculator for the roof angle
+
 ### 0.3.0 (2027-01-01)
 
 - (backfisch88) New: first release

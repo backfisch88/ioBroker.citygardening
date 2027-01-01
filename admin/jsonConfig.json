@@ -1251,6 +1251,68 @@
                     "lg": 12,
                     "xl": 12
                 },
+                "calcHeader": {
+                    "type": "header",
+                    "text": "Calculator for the roof angle",
+                    "size": 5,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "calcHeight": {
+                    "type": "number",
+                    "label": "Roof edge above the plants",
+                    "unit": "cm",
+                    "min": 0,
+                    "max": 100000,
+                    "doNotSave": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "calcDistance": {
+                    "type": "number",
+                    "label": "Horizontal distance to the roof edge",
+                    "unit": "cm",
+                    "min": 0,
+                    "max": 100000,
+                    "doNotSave": true,
+                    "help": "Measured to the spot below the edge",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "calcAngle": {
+                    "type": "number",
+                    "label": "Roof angle",
+                    "unit": "°",
+                    "min": 0,
+                    "max": 100000,
+                    "doNotSave": true,
+                    "readOnly": true,
+                    "help": "Enter it at the zone under \"Roof starts at a height of\"",
+                    "onChange": {
+                        "alsoDependsOn": [
+                            "calcHeight",
+                            "calcDistance"
+                        ],
+                        "calculateFunc": "data.calcHeight > 0 && data.calcDistance > 0 ? Math.round(Math.atan2(data.calcHeight, data.calcDistance) * 180 / Math.PI) : ''",
+                        "ignoreOwnChanges": true
+                    },
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
                 "autoBaseEnabled": {
                     "type": "checkbox",
                     "label": "Adjust the basic duration automatically",

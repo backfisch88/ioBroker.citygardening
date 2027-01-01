@@ -247,5 +247,11 @@
     "Less than 100 % makes the water last longer": "При значении ниже 100 % воды хватит дольше",
     "Barrel": "Бочка",
     "Weather": "Погода",
-    "Devices": "Устройства"
+    "Devices": "Устройства",
+    "Calculator for the roof angle": "Калькулятор угла крыши",
+    "Roof edge above the plants": "Край крыши над растениями",
+    "Horizontal distance to the roof edge": "Расстояние до края крыши по горизонтали",
+    "Measured to the spot below the edge": "До точки под краем",
+    "Roof angle": "Угол крыши",
+    "Enter it at the zone under \"Roof starts at a height of\"": "Введите в зоне в поле «Крыша начинается на высоте»"
 }
